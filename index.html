@@ -6,9 +6,9 @@
 <title>ROHIXIONX — By Rohit</title>
 <meta name="description" content="ROHIXIONX — DREAM • SHOP • REPEAT. Founded by Rohit.">
 <style>
-@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;
   src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;
   src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702.woff2) format('woff2')}
 @font-face{font-family:'Newsreader';font-style:normal;font-weight:200 600;font-display:swap;
   src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/dcec2e68141a33903e3b6cc1/newsreader.woff2) format('woff2')}
@@ -16,31 +16,30 @@
 :root{
   --paper:#ece7dc;
   --ink:#2b2721;
-  --ink-soft:rgba(43,39,33,.60);
-  --ink-faint:rgba(43,39,33,.38);
+  --ink-soft:rgba(43,39,33,.58);
+  --ink-faint:rgba(43,39,33,.36);
   --hairline:rgba(43,39,33,.14);
   --earth:#9a6a3e;
-  --gold:#c59b27;
-  --gold-light:#f0d486;
-  --gold-dark:#6e4b16;
-  --brand-black:#141210;
+  --gold:#c99e48;
+  --gold-bright:#f2d488;
+  --gold-deep:#5d3d17;
   --display:'Instrument Serif',"New York",Georgia,'Times New Roman',serif;
   --font:'Newsreader',"New York",Georgia,'Times New Roman',serif;
   --track-caps:.24em;
   --track-nav:.06em;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
   font-family:var(--font);font-weight:400;background:var(--paper);color:var(--ink);
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
-button{font:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
 ::selection{background:rgba(43,39,33,.85);color:var(--paper)}
 
-/* Background wash */
 .wash{
   position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/bg-wash.jpg) center top / cover no-repeat;
@@ -51,42 +50,36 @@ button{font:inherit}
   background:linear-gradient(180deg,rgba(236,231,220,.25) 0%,rgba(236,231,220,.72) 58%,var(--paper) 88%);
 }
 
-/* ---------------- Top Bar ---------------- */
+/* ---------------- top bar ---------------- */
 .top{
   position:fixed;top:0;left:0;right:0;z-index:500;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
   padding-inline:clamp(16px,4vw,48px);padding-block:14px 56px;pointer-events:none;text-align:center;
 }
 .top>*{pointer-events:auto}
 .top:before{
   content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(180deg,rgba(240,236,226,.95),rgba(240,236,226,.72) 50%,rgba(240,236,226,0));
+  background:linear-gradient(180deg,rgba(240,236,226,.95),rgba(240,236,226,.72) 52%,rgba(240,236,226,0));
   -webkit-backdrop-filter:blur(14px) saturate(.95);backdrop-filter:blur(14px) saturate(.95);
-  -webkit-mask-image:linear-gradient(180deg,#000 48%,transparent);
-  mask-image:linear-gradient(180deg,#000 48%,transparent);
+  -webkit-mask-image:linear-gradient(180deg,#000 50%,transparent);
+  mask-image:linear-gradient(180deg,#000 50%,transparent);
 }
-.brand-row{
-  display:inline-flex;align-items:center;gap:12px;
-}
+.brand-lockup{display:inline-flex;align-items:center;gap:12px}
 .rx-emblem{
   width:52px;height:52px;border-radius:50%;flex:none;
-  display:inline-flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 32% 28%,#faf6ec,#e7decb);
-  border:1.5px solid rgba(154,106,62,.55);
-  box-shadow:0 4px 14px rgba(43,39,33,.14),inset 0 1px 0 rgba(255,255,255,.8);
-  padding:3px;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,rgba(255,250,238,.96),rgba(236,226,204,.92));
+  border:1px solid rgba(154,106,62,.38);
+  box-shadow:0 6px 18px rgba(43,39,33,.12),inset 0 0 0 1px rgba(242,212,136,.5);
 }
-.rx-emblem svg{width:100%;height:100%;display:block}
-.brand-text{
-  display:flex;flex-direction:column;align-items:flex-start;line-height:1;
-}
+.rx-crest-svg{width:100%;height:100%;display:block}
+.brand-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .top .name{
-  font-family:var(--display);font-size:clamp(25px,2.5vw,32px);letter-spacing:.12em;
-  white-space:nowrap;line-height:1;color:var(--ink);
+  font-family:var(--display);font-size:clamp(24px,2.4vw,30px);letter-spacing:.12em;
+  white-space:nowrap;line-height:1;text-transform:uppercase;
 }
-.brand-tagline{
-  font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--earth);
-  margin-top:4px;white-space:nowrap;
+.brand-tag{
+  font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--earth);font-weight:500;
 }
 .top nav{
   display:flex;gap:clamp(14px,2vw,26px);font-size:15px;align-items:center;
@@ -98,23 +91,23 @@ button{font:inherit}
   display:flex;align-items:center;gap:13px;margin-left:2px;padding-left:clamp(12px,1.6vw,20px);
   border-left:1px solid var(--hairline);
 }
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:4px;color:var(--ink-soft);transition:color .2s;background:transparent;border:0;cursor:pointer}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:4px;color:var(--ink-soft);transition:color .2s}
 .icon-btn:hover{color:var(--ink)}
 .top .icon-btn svg{width:16px;height:16px;display:block}
 @media (max-width:640px){
-  .top{padding-inline:12px;padding-block:12px 46px;gap:8px}
+  .top{padding-inline:12px;padding-block:12px 46px;gap:6px}
   .rx-emblem{width:42px;height:42px}
-  .top .name{font-size:21px;letter-spacing:.1em}
-  .brand-tagline{font-size:7.5px;letter-spacing:.22em}
-  .top nav{gap:11px;font-size:13px}
+  .top .name{font-size:20px}
+  .brand-tag{font-size:8.5px;letter-spacing:.18em}
+  .top nav{gap:10px;font-size:12.5px;flex-wrap:wrap;justify-content:center}
   .top nav .top-socials{gap:9px;padding-left:10px}
 }
 
-/* ---------------- Hero ---------------- */
+/* ---------------- hero ---------------- */
 .hero{
   position:relative;display:grid;justify-items:center;align-content:center;
   min-height:100svh;overflow-anchor:none;
-  padding:clamp(128px,15svh,164px) 0 clamp(72px,10svh,120px);
+  padding:clamp(126px,15svh,168px) 0 clamp(72px,10svh,120px);
 }
 .botany{
   position:absolute;bottom:0;width:clamp(120px,15vw,250px);opacity:.5;
@@ -133,28 +126,19 @@ button{font:inherit}
   padding:10px 14px;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
   animation:cue-breathe 2.6s ease-in-out infinite;z-index:3;
 }
-.hero-down:hover{animation:none;opacity:1}
 @keyframes cue-breathe{0%,100%{opacity:.15}50%{opacity:.7}}
-@media (prefers-reduced-motion:reduce){.hero-down{animation:none;opacity:.5}}
 
-/* ---------------- Sketchbook ---------------- */
+/* ---------------- sketchbook ---------------- */
 .hero,.hero *{-webkit-user-select:none;-moz-user-select:none;user-select:none}
 .hero img{-webkit-user-drag:none;user-drag:none}
 .sb-wrap{display:grid;justify-items:center;gap:20px;width:100%;position:relative;z-index:2}
-.sb-stage{
-  display:flex;align-items:center;justify-content:center;width:100%;
-  position:relative;touch-action:pan-y;
-}
+.sb-stage{display:flex;align-items:center;justify-content:center;width:100%;position:relative;touch-action:pan-y}
 .sb-arrow{
   flex:none;display:inline-flex;align-items:center;justify-content:center;padding:6px 2px;
-  border:0;background:transparent;color:var(--ink-faint);cursor:pointer;transition:color .2s;
-  -webkit-tap-highlight-color:transparent;z-index:8;
+  border:0;background:transparent;color:var(--ink-faint);cursor:pointer;transition:color .2s;z-index:8;
 }
 .sb-arrow:hover{color:var(--ink)}
-.sb-3d{
-  position:relative;flex:1 1;min-width:0;max-width:900px;
-  perspective:1750px;perspective-origin:50% 46%;
-}
+.sb-3d{position:relative;flex:1 1;min-width:0;max-width:900px;perspective:1750px;perspective-origin:50% 46%}
 .sb-tilt{
   position:relative;transform-style:preserve-3d;
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--zoom,1));
@@ -180,36 +164,22 @@ button{font:inherit}
 .sb-full{position:absolute;inset:0}
 .sb-full img{width:100%;height:auto;display:block}
 .sb-half{position:absolute;top:0;bottom:0;width:50%;overflow-x:clip;overflow-y:visible}
-.sb-half.left{left:0}
-.sb-half.right{left:50%}
+.sb-half.left{left:0}.sb-half.right{left:50%}
 .sb-half-img{width:200%;max-width:none;height:auto;display:block}
 .sb-half-img.right{margin-left:-100%}
 .gutter-shade{
-  position:absolute;top:var(--pg,21.8%);bottom:var(--pg,21.8%);width:46%;
-  pointer-events:none;opacity:calc(var(--shade,0) * .62);
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
+  position:absolute;top:var(--pg,21.8%);bottom:var(--pg,21.8%);width:46%;pointer-events:none;
+  opacity:calc(var(--shade,0) * .62);
 }
 .gutter-shade.left{right:0;background:linear-gradient(270deg,rgba(52,38,20,.30),rgba(52,38,20,0) 82%)}
 .gutter-shade.right{left:0;background:linear-gradient(90deg,rgba(52,38,20,.24),rgba(52,38,20,0) 82%)}
 
-/* Curl */
-.curl{
-  position:absolute;top:0;height:100%;
-  width:calc(var(--bw,0px) * var(--span));
-  transform-style:preserve-3d;z-index:6;
-}
+.curl{position:absolute;top:0;height:100%;width:calc(var(--bw,0px) * var(--span));transform-style:preserve-3d;z-index:6}
 .curl.next{left:50%;transform-origin:left center;transform:rotateY(calc(-1 * var(--tt,0deg)))}
 .curl.prev{right:50%;transform-origin:right center;transform:rotateY(var(--tt,0deg))}
-.strip{
-  position:absolute;top:0;height:100%;
-  width:calc(var(--bw,0px) * var(--span) / var(--n));
-  transform-style:preserve-3d;
-}
-.curl.next .strip{transform-origin:left center}
-.curl.prev .strip{transform-origin:right center}
-.curl.next>.strip{left:0}
-.curl.prev>.strip{right:0;left:auto}
+.strip{position:absolute;top:0;height:100%;width:calc(var(--bw,0px) * var(--span) / var(--n));transform-style:preserve-3d}
+.curl.next .strip{transform-origin:left center}.curl.prev .strip{transform-origin:right center}
+.curl.next>.strip{left:0}.curl.prev>.strip{right:0;left:auto}
 .curl.next .strip .strip{left:100%;transform:rotateY(var(--td,0deg))}
 .curl.prev .strip .strip{right:100%;transform:rotateY(calc(-1 * var(--td,0deg)))}
 .face{
@@ -218,133 +188,60 @@ button{font:inherit}
   background-repeat:no-repeat;background-size:var(--bw,0px) auto;
 }
 .face.back{transform:rotateY(180deg)}
-.face .sh,.face .gl{
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
-}
-.strip.edge .face .sh,.strip.edge .face .gl{
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),var(--hf);
-  mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),var(--hf);
-  -webkit-mask-composite:source-in;mask-composite:intersect;
-}
-.curl.next .strip.edge .face.front,.curl.prev .strip.edge .face.back{
-  --hf:linear-gradient(90deg,#000 0 22%,transparent 96%);
-}
-.curl.next .strip.edge .face.back,.curl.prev .strip.edge .face.front{
-  --hf:linear-gradient(270deg,#000 0 22%,transparent 96%);
-}
 .face .sh{position:absolute;left:0;right:0;top:var(--pg,21.8%);bottom:var(--pg,21.8%);pointer-events:none}
-.curl.next .face.front .sh,.curl.prev .face.back .sh{
-  background:linear-gradient(90deg,rgba(58,43,20,var(--a1,0)),rgba(58,43,20,var(--a2,0)));
-}
-.curl.next .face.back .sh,.curl.prev .face.front .sh{
-  background:linear-gradient(90deg,rgba(58,43,20,var(--a2,0)),rgba(58,43,20,var(--a1,0)));
-}
-.face .gl{
-  position:absolute;left:0;right:0;top:var(--pg,21.8%);bottom:var(--pg,21.8%);
-  pointer-events:none;background:#fffaf0;
-  opacity:calc(var(--shade,0) * var(--lit,1) * var(--lit,1) * .20);
-}
+.curl.next .face.front .sh,.curl.prev .face.back .sh{background:linear-gradient(90deg,rgba(58,43,20,var(--a1,0)),rgba(58,43,20,var(--a2,0)))}
+.curl.next .face.back .sh,.curl.prev .face.front .sh{background:linear-gradient(90deg,rgba(58,43,20,var(--a2,0)),rgba(58,43,20,var(--a1,0)))}
+.face .gl{position:absolute;left:0;right:0;top:var(--pg,21.8%);bottom:var(--pg,21.8%);pointer-events:none;background:#fffaf0;opacity:calc(var(--shade,0) * var(--lit,1) * var(--lit,1) * .20)}
 
-/* Loupe */
-.loupe{
-  position:absolute;left:0;top:0;
-  width:var(--lr,270px);height:var(--lr,270px);
-  pointer-events:none;z-index:80;opacity:0;
-  transition:opacity .25s ease;will-change:transform;
-}
+.loupe{position:absolute;left:0;top:0;width:var(--lr,270px);height:var(--lr,270px);pointer-events:none;z-index:80;opacity:0;transition:opacity .25s ease;will-change:transform}
 .loupe.on{opacity:1}
 .loupe.held .ring{cursor:grabbing}
 .loupe .ring{
-  position:absolute;inset:0;border-radius:50%;
-  pointer-events:auto;cursor:grab;padding:calc(var(--lr,270px) * .058);
+  position:absolute;inset:0;border-radius:50%;pointer-events:auto;cursor:grab;padding:calc(var(--lr,270px) * .058);
   box-shadow:0 1px 2px rgba(58,44,26,.30),0 10px 18px rgba(58,44,26,.24),0 26px 40px rgba(58,44,26,.20),0 48px 66px rgba(58,44,26,.13);
 }
 .loupe .ring:before{
   content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
   background:linear-gradient(146deg,#fdf7e9 0%,#e6d7b4 14%,#b69d70 32%,#7d6740 50%,#cdbb92 66%,#f4ead3 80%,#9b8459 100%);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -2px 3px rgba(70,52,26,.5);
   -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,transparent 0 88.2%,#000 89.8% 100%);
   mask-image:radial-gradient(circle closest-side at 50% 50%,transparent 0 88.2%,#000 89.8% 100%);
 }
 .loupe .grip{
-  position:absolute;left:50%;top:50%;
-  width:calc(var(--lr,270px) * .74);height:calc(var(--lr,270px) * .125);
+  position:absolute;left:50%;top:50%;width:calc(var(--lr,270px) * .74);height:calc(var(--lr,270px) * .125);
   transform-origin:0 50%;transform:rotate(40deg) translate(calc(var(--lr,270px) * .33),-50%);
   border-radius:calc(var(--lr,270px) * .06);pointer-events:auto;cursor:grab;
-  background:linear-gradient(180deg,rgba(255,255,255,.46) 0 13%,rgba(255,255,255,0) 44%,rgba(0,0,0,.26) 100%),
-             linear-gradient(90deg,#d9bd82 0 14%,#a9884e 14% 20%,#6d4c2b 20% 62%,#5a3d22 62% 92%,#7a563180 92% 100%);
-  box-shadow:0 8px 15px rgba(58,44,26,.26),0 18px 26px rgba(58,44,26,.14);
+  background:linear-gradient(180deg,rgba(255,255,255,.46) 0 13%,rgba(255,255,255,0) 44%,rgba(0,0,0,.26) 100%),linear-gradient(90deg,#d9bd82 0 14%,#a9884e 14% 20%,#6d4c2b 20% 62%,#5a3d22 62% 92%,#7a563180 92% 100%);
 }
-.lens{
-  position:relative;display:block;width:100%;height:100%;border-radius:50%;
-  background-repeat:no-repeat;overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(52,40,22,.55),inset 0 4px 12px rgba(40,30,14,.28),inset 0 -7px 16px rgba(255,250,240,.14);
-}
+.lens{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
 .lens .mag{display:none}
 .zoomwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;opacity:0}
 .zoominner{position:absolute;inset:0;transform-origin:0 0}
-.lens:before,.lens:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
-.lens:before{
-  z-index:1;
-  background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 54%,rgba(58,44,26,.10) 76%,rgba(46,34,16,.34) 100%);
-  box-shadow:inset 0 0 0 2px rgba(130,162,196,.26),inset 0 0 0 4px rgba(206,158,112,.15);
-}
-.lens:after{
-  z-index:2;
-  background:radial-gradient(36% 26% at 29% 19%,rgba(255,255,255,.30),rgba(255,255,255,0) 76%),
-             radial-gradient(24% 16% at 74% 86%,rgba(255,255,255,.12),rgba(255,255,255,0) 80%),
-             linear-gradient(150deg,rgba(255,255,255,.06) 0 18%,rgba(255,255,255,0) 42%);
-}
 
-/* Controls */
 .sb-tools{
-  display:flex;align-items:center;gap:6px;
-  border:1px solid var(--hairline);border-radius:999px;
-  padding:5px 7px;background:rgba(250,246,238,.62);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  display:flex;align-items:center;gap:6px;border:1px solid var(--hairline);border-radius:999px;
+  padding:5px 7px;background:rgba(250,246,238,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
-.tool{
-  width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
-  border:0;border-radius:50%;background:transparent;color:var(--ink-soft);
-  cursor:pointer;transition:background-color .18s ease,color .18s ease;
-}
+.tool{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:var(--ink-soft);cursor:pointer}
 .tool:hover{background:rgba(255,252,244,.9);color:var(--ink)}
 .tool[aria-pressed="true"]{background:rgba(154,106,62,.16);color:var(--earth)}
-.tool:disabled{opacity:.32;cursor:default;background:transparent}
+.tool:disabled{opacity:.32;cursor:default}
 .tool svg{width:15px;height:15px;display:block}
 .tool-sep{width:1px;height:17px;background:var(--hairline);margin:0 2px}
 .zoom-read{font-size:11px;letter-spacing:.1em;color:var(--ink-faint);min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
 @media (pointer:coarse){.loupe{display:none}}
 
-.sb-zone{position:absolute;top:0;bottom:0;border:0;background:transparent;cursor:grab;z-index:60;-webkit-tap-highlight-color:transparent}
-.sb-zone:active{cursor:grabbing}
-.sb-prev{left:0;width:50%}
-.sb-next{right:0;width:50%}
-
+.sb-zone{position:absolute;top:0;bottom:0;border:0;background:transparent;cursor:grab;z-index:60}
+.sb-prev{left:0;width:50%}.sb-next{right:0;width:50%}
 .sb-captions{display:grid;justify-items:center}
 .sb-captions>*{grid-area:1/1;margin:0}
 .sb-caption{font-size:13px;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ink-soft);animation:sb-cap-in .5s ease both}
-.sb-caption.live{animation:none}
 @keyframes sb-cap-in{0%{opacity:0}}
 .sb-hint{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);transition:opacity .4s ease}
 .sb-hint.gone{opacity:0}
-.sb-wrap.intro .sb-full img,.sb-wrap.intro .sb-half-img{filter:url(#sb-mblur-1)}
-.sb-wrap.intro.b2 .sb-full img,.sb-wrap.intro.b2 .sb-half-img{filter:url(#sb-mblur-2)}
-.sb-wrap.intro .sb-caption{animation:none}
-@media (max-width:640px){
-  .hero-kicker{font-size:10.5px;letter-spacing:.16em}
-  .sb-wrap{width:100vw;margin-inline:calc(50% - 50vw)}
-  .sb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:70;padding:12px 6px}
-  .sb-arrow.left{left:2px}
-  .sb-arrow.right{right:2px}
-  .sb-3d{max-width:none}
-  .sb-hint{font-size:9.5px;letter-spacing:.1em;padding:0 16px;text-align:center}
-}
 
-/* ---------------- Rules & Sections ---------------- */
+/* ---------------- rules + sections ---------------- */
 .rule{
-  display:block;width:min(1080px,86vw);margin:clamp(30px,6vh,64px) auto;
+  display:block;width:min(1080px,86vw);margin:clamp(34px,6vh,68px) auto;
   height:clamp(26px,4vw,46px);
   background:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/divider.png) center / 100% auto no-repeat;
   opacity:.5;
@@ -352,149 +249,78 @@ button{font:inherit}
 .rule.short{width:min(420px,52vw);opacity:.4}
 .section-label{font-size:11px;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ink-faint);margin:0 0 18px}
 
-/* ---------------- ROHIXIONX Paper Bags ---------------- */
-.bags-section{
-  max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px);
-}
-.bags-head{
-  text-align:center;margin-bottom:clamp(28px,4vh,46px);
-}
-.bags-title{
-  font-family:var(--display);font-size:clamp(32px,4vw,48px);letter-spacing:.08em;
-  margin:0 0 8px;color:var(--ink);font-weight:400;
-}
-.bags-sub{
-  font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--earth);margin:0;
-}
-.bags-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px);
-}
-@media (max-width:740px){.bags-grid{grid-template-columns:1fr}}
+/* ---------------- ROHIXIONX PAPER BAGS ---------------- */
+.bags-section{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.bags-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:28px}
+.bags-title{font-family:var(--display);font-size:clamp(30px,4vw,48px);font-weight:400;margin:0;letter-spacing:.04em}
+.bags-sub{margin:0;font-size:14px;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase}
+.bags-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media (max-width:760px){.bags-grid{grid-template-columns:1fr}}
+
 .bag-card{
-  background:rgba(250,246,238,.78);
-  border:1px solid rgba(154,106,62,.24);
+  background:rgba(255,252,246,.76);
+  border:1px solid rgba(154,106,62,.26);
   border-radius:16px;
-  padding:clamp(20px,3vw,28px);
-  display:flex;flex-direction:column;gap:18px;
-  box-shadow:0 12px 32px rgba(43,39,33,.06);
+  padding:22px;
+  display:flex;flex-direction:column;gap:16px;
   transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
-  cursor:pointer;
 }
 .bag-card:hover{
   transform:translateY(-4px);
-  box-shadow:0 20px 44px rgba(43,39,33,.12);
-  border-color:rgba(197,155,39,.55);
+  border-color:rgba(201,158,72,.65);
+  box-shadow:0 18px 36px rgba(43,39,33,.12);
 }
 .bag-mockup{
-  position:relative;aspect-ratio:4/4.2;border-radius:12px;
-  background:radial-gradient(circle at 50% 30%,#f7f3ea,#e4dcc9);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;border:1px solid rgba(43,39,33,.08);
+  position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.35),rgba(0,0,0,.35));
 }
-.bag-figure{
-  position:relative;width:58%;max-width:210px;aspect-ratio:3/3.5;
-  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
-}
-.bag-handle{
-  position:absolute;top:-16%;width:44%;height:34%;
-  border:6px solid #2b2721;border-bottom:0;border-radius:999px 999px 0 0;
-  z-index:0;
+.bag-mockup.black{background:linear-gradient(155deg,#252320 0%,#121110 62%,#090908 100%)}
+.bag-mockup.green{background:linear-gradient(155deg,#284233 0%,#16291e 62%,#0c1711 100%)}
+.bag-handles{
+  position:absolute;top:14px;left:50%;transform:translateX(-50%);
+  width:116px;height:44px;border:3px solid rgba(242,212,136,.65);border-bottom:0;border-radius:60px 60px 0 0;
+  pointer-events:none;
 }
 .bag-body{
-  position:relative;width:100%;height:86%;border-radius:4px 4px 8px 8px;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 18px 34px rgba(20,18,16,.28),inset 0 2px 6px rgba(255,255,255,.14),inset -10px 0 18px rgba(0,0,0,.22);
-  z-index:1;
+  position:relative;width:62%;height:74%;margin-top:26px;border-radius:8px;
+  display:grid;place-items:center;
+  box-shadow:0 16px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.16);
 }
-.bag-body.black{
-  background:linear-gradient(135deg,#2a2724 0%,#141210 55%,#0b0a09 100%);
-}
-.bag-body.green{
-  background:linear-gradient(135deg,#2d5b3f 0%,#1b3d28 55%,#12281a 100%);
-}
+.bag-mockup.black .bag-body{background:linear-gradient(180deg,#1c1a18,#100f0e);border:1px solid rgba(242,212,136,.22)}
+.bag-mockup.green .bag-body{background:linear-gradient(180deg,#20382a,#122219);border:1px solid rgba(242,212,136,.22)}
 .bag-sticker{
-  width:52%;aspect-ratio:1/1;border-radius:50%;
-  background:radial-gradient(circle at 32% 28%,#faf6ec,#e6dcc7);
-  border:2px solid var(--gold);
-  box-shadow:0 6px 16px rgba(0,0,0,.38),inset 0 1px 1px rgba(255,255,255,.85);
-  display:flex;align-items:center;justify-content:center;
-  padding:6%;
+  width:108px;height:108px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#fffdf7,#eadec6);
+  border:2.5px solid var(--gold);
+  box-shadow:0 8px 18px rgba(0,0,0,.45),0 0 0 3px rgba(255,255,255,.92);
+  display:grid;place-items:center;
+  transform:rotate(-2deg);
 }
-.bag-sticker svg{width:100%;height:100%;display:block}
-.bag-size-badge{
-  position:absolute;top:14px;right:14px;
-  background:rgba(20,18,16,.84);color:#f5ebd6;
-  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  padding:6px 10px;border-radius:999px;border:1px solid rgba(197,155,39,.5);
+.bag-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bag-name{font-family:var(--display);font-size:26px;margin:0;font-weight:400}
+.bag-size{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--earth);border:1px solid rgba(154,106,62,.35);padding:3px 9px;border-radius:999px}
+.bag-desc{margin:0;font-size:15px;line-height:1.6;color:var(--ink-soft)}
+.bag-price-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px;border-top:1px solid var(--hairline)}
+.bag-price-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.bag-price-input{
+  width:150px;padding:6px 10px;border-radius:8px;border:1px dashed rgba(154,106,62,.5);
+  background:rgba(255,255,255,.72);font-size:14px;text-align:right;
 }
-.bag-info{display:flex;flex-direction:column;gap:8px;flex:1}
-.bag-name{font-family:var(--display);font-size:26px;margin:0;color:var(--ink)}
-.bag-desc{font-size:15px;line-height:1.55;color:var(--ink-soft);margin:0}
-.bag-meta{
-  display:flex;align-items:center;justify-content:space-between;
-  padding-top:10px;border-top:1px solid var(--hairline);margin-top:auto;
-}
-.bag-price{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--earth)}
-.bag-btn{
-  background:var(--brand-black);color:#f5ebd6;border:1px solid var(--gold);
-  padding:11px 18px;border-radius:999px;font-size:11.5px;letter-spacing:.16em;
-  text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .2s;
-}
-.bag-btn:hover{background:var(--gold);color:var(--brand-black)}
-
-/* ---------------- Order Modal ---------------- */
-.modal-backdrop{
-  position:fixed;inset:0;z-index:900;
-  background:rgba(20,18,16,.62);backdrop-filter:blur(6px);
-  display:none;align-items:center;justify-content:center;padding:18px;
-}
-.modal-backdrop.open{display:flex}
-.modal-box{
-  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
-  background:#f7f3ea;border:1px solid rgba(197,155,39,.45);
-  border-radius:18px;padding:clamp(22px,4vw,32px);
-  box-shadow:0 28px 70px rgba(0,0,0,.35);position:relative;
-}
-.modal-close{
-  position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;
-  border:1px solid var(--hairline);background:transparent;color:var(--ink);
-  font-size:20px;line-height:1;cursor:pointer;
-}
-.modal-close:hover{background:rgba(43,39,33,.08)}
-.modal-title{font-family:var(--display);font-size:30px;margin:0 0 4px;color:var(--ink)}
-.modal-sub{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--earth);margin:0 0 18px}
-.order-form{display:grid;gap:12px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:480px){.form-row{grid-template-columns:1fr}}
-.field label{
-  display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-soft);margin-bottom:5px;
-}
-.field input,.field select,.field textarea{
-  width:100%;padding:10px 12px;border-radius:8px;
-  border:1px solid rgba(43,39,33,.22);background:#fffdf8;color:var(--ink);
-  font-family:var(--font);font-size:15px;outline:none;
-}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
-.field textarea{resize:vertical;min-height:68px}
-.wa-submit{
-  margin-top:6px;width:100%;padding:14px 18px;border-radius:999px;
-  background:var(--brand-black);color:var(--gold-light);border:1.5px solid var(--gold);
-  font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+.btn-order{
+  width:100%;padding:12px 18px;border-radius:999px;border:1px solid #141311;
+  background:#141311;color:#f7f1e3;letter-spacing:.16em;text-transform:uppercase;font-size:12px;
   cursor:pointer;transition:background .2s,color .2s;
 }
-.wa-submit:hover{background:var(--gold);color:var(--brand-black)}
-.form-error{color:#9e2a2b;font-size:13px;margin:2px 0 0;display:none}
+.btn-order:hover{background:var(--gold-deep);border-color:var(--gold)}
 
-/* ---------------- About & Plates ---------------- */
+/* ---------------- about & plates ---------------- */
 .about{
-  position:relative;max-width:1080px;margin:0 auto;
-  padding:0 clamp(20px,5vw,48px);
+  position:relative;max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px);
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,60px);align-items:start;
 }
 .bio{font-size:clamp(17px,1.7vw,20px);line-height:1.74;letter-spacing:.005em;margin:0;font-weight:300;max-width:56ch}
-.bio-link{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(43,39,33,.28);text-underline-offset:4px;transition:text-decoration-color .2s}
-.bio-link:hover{text-decoration-color:var(--ink)}
+.bio-link{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(43,39,33,.28);text-underline-offset:4px}
 .bloom{width:clamp(150px,17vw,260px);opacity:.9;user-select:none;align-self:center}
 @media (max-width:760px){.about{grid-template-columns:1fr}.bloom{width:170px;justify-self:center}}
 
@@ -504,7 +330,6 @@ button{font:inherit}
   display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:18px;align-items:baseline;
   width:100%;padding:15px 4px;border:0;border-bottom:1px solid var(--hairline);
   background:transparent;text-align:left;cursor:pointer;color:inherit;
-  transition:background-color .22s ease,padding-left .22s ease;
 }
 .plate:hover,.plate[aria-current="true"]{background:rgba(255,252,244,.5);padding-left:12px}
 .plate .n{font-size:12px;color:var(--ink-faint);letter-spacing:var(--track-nav)}
@@ -513,74 +338,98 @@ button{font:inherit}
 .plate[aria-current="true"] .p{color:var(--earth)}
 
 .foot{font-size:11.5px;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ink-faint);text-align:center;padding-bottom:44px}
+
+/* ---------------- order modal ---------------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:900;background:rgba(16,14,11,.62);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  width:min(540px,100%);background:#f6f1e6;border:1px solid rgba(154,106,62,.45);
+  border-radius:18px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;
+}
+.modal-close{
+  position:absolute;top:14px;right:16px;border:0;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--ink-soft);
+}
+.modal-title{font-family:var(--display);font-size:32px;margin:0 0 6px;font-weight:400}
+.modal-sub{margin:0 0 18px;font-size:14px;color:var(--ink-soft)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:540px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.field input,.field select,.field textarea{
+  padding:10px 12px;border-radius:10px;border:1px solid rgba(43,39,33,.22);background:#fffdf9;font-size:15px;
+}
+.field textarea{min-height:76px;resize:vertical}
+.btn-wa{
+  margin-top:18px;width:100%;padding:14px 20px;border-radius:999px;border:1px solid var(--gold);
+  background:linear-gradient(180deg,#25221d,#11100e);color:#f5dc9b;
+  letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;cursor:pointer;
+}
+.form-error{margin-top:10px;font-size:13px;color:#8d2b1f;min-height:18px}
 </style>
 </head>
 <body>
+<div class="wash" aria-hidden="true"></div>
 
-<!-- Reusable Custom Royal Gold Stag + Crown + RX Crest SVG -->
+<!-- Reusable ROHIXIONX Royal Gold Stag, Crown & RX Monogram SVG -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="rxGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f6dda0"/>
-      <stop offset="32%" stop-color="#d4a24c"/>
-      <stop offset="68%" stop-color="#9a6a3e"/>
-      <stop offset="100%" stop-color="#5e3d18"/>
+    <linearGradient id="rxGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5da92"/>
+      <stop offset="35%" stop-color="#c99e48"/>
+      <stop offset="72%" stop-color="#9a6a3e"/>
+      <stop offset="100%" stop-color="#5d3d17"/>
     </linearGradient>
-    <linearGradient id="rxGoldLight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fff0c2"/>
-      <stop offset="50%" stop-color="#d7a74a"/>
-      <stop offset="100%" stop-color="#7c521e"/>
-    </linearGradient>
-    <symbol id="rx-royal-logo" viewBox="0 0 200 200">
-      <!-- Outer open arcs -->
-      <path d="M 46 46 A 76 76 0 0 0 46 154" fill="none" stroke="url(#rxGold)" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M 154 46 A 76 76 0 0 1 154 154" fill="none" stroke="url(#rxGold)" stroke-width="3.2" stroke-linecap="round"/>
-      <!-- Left & Right 4-point diamond stars -->
-      <path d="M24 91 L27 97 L33 100 L27 103 L24 109 L21 103 L15 100 L21 97 Z" fill="url(#rxGoldLight)"/>
-      <path d="M176 91 L179 97 L185 100 L179 103 L176 109 L173 103 L167 100 L173 97 Z" fill="url(#rxGoldLight)"/>
-      <!-- Royal Crown -->
-      <path d="M84 44 L80 28 L92 36 L100 22 L108 36 L120 28 L116 44 Z" fill="url(#rxGoldLight)" stroke="#5e3d18" stroke-width="1"/>
-      <rect x="83" y="45" width="34" height="3.5" rx="1.5" fill="url(#rxGold)"/>
-      <!-- Symmetrical Stag Antlers -->
-      <path d="M90 62 C72 56 56 44 54 24 C62 36 72 44 82 48 C76 38 74 28 76 18 C80 28 86 40 94 52 Z" fill="url(#rxGold)"/>
-      <path d="M110 62 C128 56 144 44 146 24 C138 36 128 44 118 48 C124 38 126 28 124 18 C120 28 114 40 106 52 Z" fill="url(#rxGold)"/>
-      <!-- Noble Stag Head Profile -->
-      <path d="M100 54 C112 54 118 62 126 67 C124 72 117 74 110 73 C106 82 108 94 112 106 C100 102 89 96 86 84 C84 74 88 64 92 60 C87 58 83 56 80 54 C85 52 92 52 100 54 Z" fill="url(#rxGoldLight)" stroke="#5e3d18" stroke-width="1.2"/>
-      <circle cx="109" cy="64" r="2" fill="#3a250d"/>
-      <!-- Bold Serif RX Monogram -->
-      <path d="M52 80 L84 80 C102 80 112 90 112 104 C112 116 104 125 91 128 L120 162 L98 162 L73 130 L68 130 L68 162 L52 162 Z M68 94 L68 116 L82 116 C91 116 96 111 96 105 C96 98 91 94 82 94 Z" fill="url(#rxGold)" stroke="#4a2e10" stroke-width="1"/>
-      <!-- Sweeping diagonal flourish / X stroke -->
-      <path d="M148 80 L164 80 L118 126 L160 162 L136 162 L104 134 L72 162 L56 162 L98 123 Z" fill="url(#rxGoldLight)" stroke="#4a2e10" stroke-width="0.9"/>
-      <path d="M50 132 C84 112 118 122 152 154 C118 136 86 126 50 144 Z" fill="url(#rxGoldLight)"/>
-      <!-- Bottom brand wordmark inside crest -->
-      <text x="100" y="182" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="18" letter-spacing="3.2" fill="url(#rxGold)">ROHIXIONX</text>
-    </symbol>
+    <g id="rxCrestGlyph">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="url(#rxGoldGrad)" stroke-width="1.8" stroke-dasharray="235 42" transform="rotate(-128 50 50)"/>
+      <circle cx="50" cy="50" r="42.5" fill="none" stroke="url(#rxGoldGrad)" stroke-width=".85" opacity=".75"/>
+      <!-- Left & right 4-point stars -->
+      <path d="M5 50 L7.6 47.4 L10.2 50 L7.6 52.6 Z" fill="url(#rxGoldGrad)"/>
+      <path d="M89.8 50 L92.4 47.4 L95 50 L92.4 52.6 Z" fill="url(#rxGoldGrad)"/>
+      <!-- Crown -->
+      <path d="M40 24 L42.5 15.5 L46.5 20.5 L50 13.5 L53.5 20.5 L57.5 15.5 L60 24 Z" fill="url(#rxGoldGrad)"/>
+      <rect x="40" y="24.5" width="20" height="2.2" rx="1" fill="url(#rxGoldGrad)"/>
+      <!-- Antlers -->
+      <path d="M46 31 C39 24,29 24,24 16 C27 17,30 19,32 22 C31 17,33 13,36 12 C36 16,38 20,42 23" fill="none" stroke="url(#rxGoldGrad)" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M54 31 C61 24,71 24,76 16 C73 17,70 19,68 22 C69 17,67 13,64 12 C64 16,62 20,58 23" fill="none" stroke="url(#rxGoldGrad)" stroke-width="2.1" stroke-linecap="round"/>
+      <!-- Stag head profile -->
+      <path d="M45 48 C45 38,48 31,53 29 C57 28,61 31,64 34 L69 36.5 L65.5 39.5 L64 43 C60 44,57 46,56 51" fill="url(#rxGoldGrad)"/>
+      <!-- RX Monogram -->
+      <path d="M27 75 V45 H41 C48 45,51 49,51 54 C51 59,47 62,42 63 L55 75 H47.5 L36.5 64 H33 V75 Z M33 59.5 H40.2 C43.6 59.5,45.5 57.6,45.5 54.4 C45.5 51.2,43.6 49.5,40.2 49.5 H33 Z" fill="url(#rxGoldGrad)"/>
+      <path d="M53 75 L64.5 59.5 L54.5 45 H61.5 L68 54.5 L74.5 45 H80.5 L71 59 L82.5 75 H75.2 L67.6 64.2 L59.8 75 Z" fill="url(#rxGoldGrad)"/>
+      <!-- Sweeping ribbon flourish -->
+      <path d="M20 67 C37 54,62 57,82 72 C64 64,41 62,20 67 Z" fill="url(#rxGoldGrad)"/>
+    </g>
   </defs>
 </svg>
 
-<div class="wash" aria-hidden="true"></div>
 <main class="page home">
-
   <header class="top">
-    <a class="brand-row" href="#" aria-label="ROHIXIONX Home">
-      <span class="rx-emblem">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#rx-royal-logo"/></svg>
-      </span>
-      <span class="brand-text">
-        <span class="name">ROHIXIONX</span>
-        <span class="brand-tagline">DREAM • SHOP • REPEAT</span>
-      </span>
-    </a>
+    <div class="brand-lockup">
+      <div class="rx-emblem" aria-hidden="true">
+        <svg class="rx-crest-svg" viewBox="0 0 100 100"><use href="#rxCrestGlyph"/></svg>
+      </div>
+      <div class="brand-text">
+        <a class="name" href="#">ROHIXIONX</a>
+        <span class="brand-tag">DREAM • SHOP • REPEAT</span>
+      </div>
+    </div>
     <nav>
       <a href="#rohixionx-bags">Paper Bags</a>
       <a href="#plates">Journal</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <div class="top-socials">
-        <button type="button" class="icon-btn" onclick="openOrderModal('Black')" aria-label="Order on WhatsApp">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        </button>
-        <a href="#contact" class="icon-btn" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.4" y="4.6" width="19.2" height="14.8" rx="2.4"/><path d="m3.2 6.4 8.8 6.6 8.8-6.6"/></svg></a>
+        <a href="#rohixionx-bags" class="icon-btn" aria-label="Order Paper Bags">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        </a>
+        <a href="#contact" class="icon-btn" aria-label="Contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.4" y="4.6" width="19.2" height="14.8" rx="2.4"/><path d="m3.2 6.4 8.8 6.6 8.8-6.6"/></svg>
+        </a>
       </div>
     </nav>
   </header>
@@ -589,7 +438,7 @@ button{font:inherit}
     <img crossorigin="anonymous" class="botany l" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/botany-left.png" alt="" aria-hidden="true">
     <img crossorigin="anonymous" class="botany r" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/botany-right.png" alt="" aria-hidden="true">
 
-    <p class="hero-kicker">Founded by Rohit • Craft, Design & Paper Goods</p>
+    <p class="hero-kicker">ROHIXIONX • DREAM • SHOP • REPEAT • Founded by Rohit</p>
 
     <div class="sb-wrap" id="sbWrap">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -598,7 +447,7 @@ button{font:inherit}
       </svg>
       <div class="sb-stage" id="sbStage">
         <button class="sb-arrow left" id="sbLeft" aria-label="previous page">
-          <svg viewBox="0 0 14 44" width="14" height="44" fill="none"><polyline points="11,3 3,22 11,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 14 44" width="14" height="44" fill="none" aria-hidden="true"><polyline points="11,3 3,22 11,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="sb-3d" id="sb3d">
           <div class="sb-tilt" id="sbTilt">
@@ -611,7 +460,7 @@ button{font:inherit}
           <div class="loupe" id="loupe"><span class="grip"></span><span class="ring"><span class="lens" id="loupeLens"><span class="mag" id="loupeMag"></span></span></span></div>
         </div>
         <button class="sb-arrow right" id="sbRight" aria-label="next page">
-          <svg viewBox="0 0 14 44" width="14" height="44" fill="none"><polyline points="3,3 11,22 3,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 14 44" width="14" height="44" fill="none" aria-hidden="true"><polyline points="3,3 11,22 3,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
       <div class="sb-captions" id="sbCaptions"></div>
@@ -620,13 +469,13 @@ button{font:inherit}
         <span class="zoom-read" id="zRead">100%</span>
         <button class="tool" id="zIn" aria-label="zoom in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8M8.6 6.2v4.8"/></svg></button>
         <span class="tool-sep" aria-hidden="true"></span>
-        <button class="tool" id="loupeBtn" aria-label="magnifier" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.8" cy="8.8" r="5.8"/><path d="M13 13l4.4 4.4"/><path d="M6.4 7.2a3.2 3.2 0 0 1 2.4-1.4" opacity=".55"/></svg></button>
+        <button class="tool" id="loupeBtn" aria-label="magnifier" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.8" cy="8.8" r="5.8"/><path d="M13 13l4.4 4.4"/></svg></button>
       </div>
       <p class="sb-hint" id="sbHint">Drag the page to turn · Drag the glass across it</p>
     </div>
 
-    <button class="hero-down" id="heroDown" aria-label="scroll to paper bags">
-      <svg viewBox="0 0 44 22" width="34" height="17" fill="none">
+    <button class="hero-down" id="heroDown" aria-label="scroll to ROHIXIONX paper bags">
+      <svg viewBox="0 0 44 22" width="34" height="17" fill="none" aria-hidden="true">
         <polyline points="3,3 22,11 41,3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
         <polyline points="3,11 22,19 41,11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -635,69 +484,67 @@ button{font:inherit}
 
   <div class="rule" aria-hidden="true"></div>
 
-  <!-- ROHIXIONX PAPER BAGS SHOWCASE -->
+  <!-- ROHIXIONX PAPER BAGS -->
   <section id="rohixionx-bags" class="bags-section">
     <div class="bags-head">
-      <p class="section-label">Collection</p>
-      <h2 class="bags-title">ROHIXIONX PAPER BAGS</h2>
-      <p class="bags-sub">DREAM • SHOP • REPEAT</p>
+      <div>
+        <p class="section-label" style="margin-bottom:6px">DREAM • SHOP • REPEAT</p>
+        <h2 class="bags-title">ROHIXIONX PAPER BAGS</h2>
+      </div>
+      <p class="bags-sub">Medium Size • Direct WhatsApp Ordering</p>
     </div>
 
     <div class="bags-grid">
-      <!-- Black Chart Paper Bag -->
-      <article class="bag-card" onclick="openOrderModal('Black')">
-        <div class="bag-mockup">
-          <span class="bag-size-badge">Size: Medium</span>
-          <div class="bag-figure">
-            <div class="bag-handle"></div>
-            <div class="bag-body black">
-              <div class="bag-sticker">
-                <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#rx-royal-logo"/></svg>
-              </div>
+      <article class="bag-card">
+        <div class="bag-mockup black">
+          <div class="bag-handles" aria-hidden="true"></div>
+          <div class="bag-body">
+            <div class="bag-sticker" aria-hidden="true">
+              <svg class="rx-crest-svg" viewBox="0 0 100 100"><use href="#rxCrestGlyph"/></svg>
             </div>
           </div>
         </div>
-        <div class="bag-info">
+        <div class="bag-meta">
           <h3 class="bag-name">Black Chart Paper Bag</h3>
-          <p class="bag-desc">Matte obsidian chart paper carry bag with sturdy handles and a separately printed circular ROHIXIONX crest sticker centered on the front.</p>
-          <div class="bag-meta">
-            <span class="bag-price">Price: TBD (Editable)</span>
-            <button type="button" class="bag-btn">Order Now</button>
-          </div>
+          <span class="bag-size">Medium</span>
         </div>
+        <p class="bag-desc">Structured matte-black chart paper bag finished with a centered, separately printed circular ROHIXIONX RX crest sticker.</p>
+        <div class="bag-price-row">
+          <span class="bag-price-label">Price (Editable)</span>
+          <input class="bag-price-input" id="priceBlack" type="text" value="TBD (Editable)" aria-label="Black Chart Paper Bag price">
+        </div>
+        <button class="btn-order" type="button" data-bag-colour="Black">Order Black Medium Bag</button>
       </article>
 
-      <!-- Green Chart Paper Bag -->
-      <article class="bag-card" onclick="openOrderModal('Green')">
-        <div class="bag-mockup">
-          <span class="bag-size-badge">Size: Medium</span>
-          <div class="bag-figure">
-            <div class="bag-handle"></div>
-            <div class="bag-body green">
-              <div class="bag-sticker">
-                <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#rx-royal-logo"/></svg>
-              </div>
+      <article class="bag-card">
+        <div class="bag-mockup green">
+          <div class="bag-handles" aria-hidden="true"></div>
+          <div class="bag-body">
+            <div class="bag-sticker" aria-hidden="true">
+              <svg class="rx-crest-svg" viewBox="0 0 100 100"><use href="#rxCrestGlyph"/></svg>
             </div>
           </div>
         </div>
-        <div class="bag-info">
+        <div class="bag-meta">
           <h3 class="bag-name">Green Chart Paper Bag</h3>
-          <p class="bag-desc">Deep forest-green chart paper carry bag finished with a raised circular gold-rimmed ROHIXIONX label centered for a refined presentation.</p>
-          <div class="bag-meta">
-            <span class="bag-price">Price: TBD (Editable)</span>
-            <button type="button" class="bag-btn">Order Now</button>
-          </div>
+          <span class="bag-size">Medium</span>
         </div>
+        <p class="bag-desc">Rich botanical-green chart paper bag accented with the matching circular ROHIXIONX RX crest sticker at the center.</p>
+        <div class="bag-price-row">
+          <span class="bag-price-label">Price (Editable)</span>
+          <input class="bag-price-input" id="priceGreen" type="text" value="TBD (Editable)" aria-label="Green Chart Paper Bag price">
+        </div>
+        <button class="btn-order" type="button" data-bag-colour="Green">Order Green Medium Bag</button>
       </article>
     </div>
   </section>
 
-  <div class="rule" aria-hidden="true"></div>
+  <div class="rule short" aria-hidden="true"></div>
 
   <section id="about" class="about">
     <div>
-      <p class="section-label">About</p>
-      <p class="bio"><strong>ROHIXIONX</strong> is a creative commerce brand founded by <strong>Rohit</strong>, built around the simple philosophy: <em>Dream • Shop • Repeat</em>. Combining thoughtful design with everyday utility, ROHIXIONX creates minimalist, sturdy chart paper bags finished with the signature circular RX royal crest label. Whether for boutique packaging, gifting, or personal use, every piece is crafted to carry a clean, lasting impression.</p>
+      <p class="section-label">About ROHIXIONX</p>
+      <p class="bio">ROHIXIONX is founded by <strong>Rohit</strong> around the philosophy <em>DREAM • SHOP • REPEAT</em>. Blending editorial craft with everyday utility, ROHIXIONX curates tactile packaging—starting with Medium Black and Green Chart Paper Bags—alongside visual studies and direct WhatsApp ordering for seamless customer inquiries.</p>
     </div>
     <img crossorigin="anonymous" class="bloom" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/bloom.png" alt="" aria-hidden="true">
   </section>
@@ -710,392 +557,300 @@ button{font:inherit}
   </section>
 
   <div class="rule short" aria-hidden="true"></div>
-  <p class="foot" id="contact">ROHIXIONX · Founded by Rohit · DREAM • SHOP • REPEAT</p>
+  <p class="foot" id="contact">ROHIXIONX • Founded by Rohit • <a href="#rohixionx-bags" class="bio-link">Order via WhatsApp</a></p>
 </main>
 
 <!-- Order Modal -->
-<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeOrderModal()" aria-label="Close">×</button>
-    <h3 class="modal-title" id="modalTitle">Order Paper Bag</h3>
-    <p class="modal-sub">ROHIXIONX • Direct WhatsApp Order</p>
-
-    <form class="order-form" id="orderForm" novalidate>
-      <div class="field">
-        <label for="custName">Customer Name *</label>
-        <input type="text" id="custName" required placeholder="Enter your full name">
-      </div>
-      <div class="field">
-        <label for="custMobile">Mobile Number *</label>
-        <input type="tel" id="custMobile" required placeholder="Enter your mobile number">
-      </div>
-      <div class="form-row">
+<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="orderClose" type="button" aria-label="Close order form">&times;</button>
+    <h3 class="modal-title" id="orderTitle">Place ROHIXIONX Order</h3>
+    <p class="modal-sub">Complete your details to open WhatsApp with your pre-filled order message.</p>
+    <form id="orderForm" novalidate>
+      <div class="form-grid">
         <div class="field">
-          <label for="bagColour">Bag Colour *</label>
-          <select id="bagColour" required>
+          <label for="custName">Customer Name *</label>
+          <input id="custName" name="name" type="text" required placeholder="Your full name">
+        </div>
+        <div class="field">
+          <label for="custPhone">Mobile Number *</label>
+          <input id="custPhone" name="phone" type="tel" required placeholder="10-digit mobile number">
+        </div>
+        <div class="field">
+          <label for="bagColour">Bag Colour</label>
+          <select id="bagColour" name="colour">
             <option value="Black">Black</option>
             <option value="Green">Green</option>
           </select>
         </div>
         <div class="field">
-          <label for="bagSize">Bag Size *</label>
-          <select id="bagSize" required>
-            <option value="Medium">Medium</option>
-          </select>
+          <label for="bagSize">Bag Size</label>
+          <input id="bagSize" name="size" type="text" value="Medium" readonly>
+        </div>
+        <div class="field full">
+          <label for="bagQty">Quantity *</label>
+          <input id="bagQty" name="quantity" type="number" min="1" value="1" required>
+        </div>
+        <div class="field full">
+          <label for="deliveryAddress">Delivery Address *</label>
+          <textarea id="deliveryAddress" name="address" required placeholder="Street, landmark, city, PIN"></textarea>
+        </div>
+        <div class="field full">
+          <label for="orderNotes">Optional Order Notes</label>
+          <textarea id="orderNotes" name="notes" placeholder="Any sticker placement or delivery notes"></textarea>
         </div>
       </div>
-      <div class="field">
-        <label for="bagQty">Quantity *</label>
-        <input type="number" id="bagQty" min="1" value="1" required>
-      </div>
-      <div class="field">
-        <label for="custAddress">Delivery Address *</label>
-        <textarea id="custAddress" required placeholder="House no., street, city, pincode"></textarea>
-      </div>
-      <div class="field">
-        <label for="orderNotes">Optional Order Notes</label>
-        <textarea id="orderNotes" placeholder="Any special instructions (optional)"></textarea>
-      </div>
-      <p class="form-error" id="formError">Please fill in all required fields before placing your order.</p>
-      <button type="submit" class="wa-submit">PLACE ORDER ON WHATSAPP</button>
+      <div class="form-error" id="formError" role="alert"></div>
+      <button class="btn-wa" type="submit">PLACE ORDER ON WHATSAPP</button>
     </form>
   </div>
 </div>
 
 <script>
-/* ---------------- Order Modal & WhatsApp Integration ---------------- */
-const WA_NUMBER = '916388848005';
-const orderModal = document.getElementById('orderModal');
-const bagColourSelect = document.getElementById('bagColour');
-const orderForm = document.getElementById('orderForm');
-const formError = document.getElementById('formError');
+const DIR='https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/';
+const PAGES=[
+  {file:'marina-bay-sands.png',title:'Marina Bay Sands',place:'Bayfront'},
+  {file:'gardens-by-the-bay.png',title:'Gardens by the Bay',place:'Supertree Grove'},
+  {file:'merlion.png',title:'The Merlion',place:'Merlion Park'},
+  {file:'buddha-tooth.png',title:'Buddha Tooth Relic Temple',place:'Chinatown'},
+  {file:'joo-chiat.png',title:'Joo Chiat Shophouses',place:'Katong'},
+  {file:'lau-pa-sat.png',title:'Lau Pa Sat',place:'Raffles Quay'},
+  {file:'marina-bay-skyline.png',title:'Marina Bay Skyline',place:'The Bay'},
+  {file:'singapore-river.png',title:'Singapore River',place:'Boat Quay'},
+  {file:'botanic-gardens.png',title:'Botanic Gardens',place:'Tanglin'}
+];
+PAGES.forEach(p=>p.url=DIR+p.file);
+const M=PAGES.length,LAND=6;
 
-function openOrderModal(colour) {
-  if (colour) bagColourSelect.value = colour;
-  formError.style.display = 'none';
-  orderModal.classList.add('open');
+const wrap=document.getElementById('sbWrap');
+const stage=document.getElementById('sbStage');
+const sb3d=document.getElementById('sb3d');
+const book=document.getElementById('sbBook');
+const capBox=document.getElementById('sbCaptions');
+const hint=document.getElementById('sbHint');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const N=18,SPAN=0.449,BETA=0.60;
+let idx=0,turn=null,strips=[];
+
+function el(t,c){const e=document.createElement(t);if(c)e.className=c;return e}
+function imgEl(i,side){const im=new Image();im.crossOrigin='anonymous';im.className='sb-half-img '+side;im.draggable=false;im.alt='';im.src=PAGES[i].url;return im}
+function halfEl(pos,i){const d=el('div','sb-half '+pos);d.appendChild(imgEl(i,pos));d.appendChild(el('div','gutter-shade '+pos));return d}
+
+function buildCurl(dir,from,to){
+  strips=[];
+  const c=el('div','curl '+dir);
+  c.style.setProperty('--n',N);c.style.setProperty('--span',SPAN);
+  let host=c;
+  for(let i=0;i<N;i++){
+    const s=el('div','strip');
+    const gut='calc(var(--bw) * 0.5)',sw='calc(var(--bw) * '+SPAN+' / '+N+')';
+    const A='calc(-1 * ('+gut+' + '+i+' * '+sw+'))',B='calc('+(i+1)+' * '+sw+' - '+gut+')';
+    const f=el('div','face front'),b=el('div','face back');
+    f.style.backgroundImage='url('+PAGES[from].url+')';f.style.backgroundPositionX=dir==='next'?A:B;
+    b.style.backgroundImage='url('+PAGES[to].url+')';b.style.backgroundPositionX=dir==='next'?B:A;
+    f.appendChild(el('div','sh'));f.appendChild(el('div','gl'));
+    b.appendChild(el('div','sh'));b.appendChild(el('div','gl'));
+    s.appendChild(f);s.appendChild(b);host.appendChild(s);host=s;strips.push(s);
+  }
+  return c;
 }
-function closeOrderModal() {
-  orderModal.classList.remove('open');
+
+function applyTurn(t){
+  const th=Math.PI*t,beta=BETA*Math.sin(Math.PI*t),D=180/Math.PI,tt=th+beta,td=2*beta/N;
+  sb3d.style.setProperty('--tt',(tt*D).toFixed(2)+'deg');
+  sb3d.style.setProperty('--td',(td*D).toFixed(3)+'deg');
+  sb3d.style.setProperty('--shade',Math.sin(Math.PI*t).toFixed(3));
+  for(let i=0;i<strips.length;i++){
+    const l1=Math.abs(Math.cos(tt-i*td)),l2=Math.abs(Math.cos(tt-(i+1)*td));
+    strips[i].style.setProperty('--lit',l1.toFixed(3));
+    strips[i].style.setProperty('--a1',((1-l1)*.62).toFixed(3));
+    strips[i].style.setProperty('--a2',((1-l2)*.62).toFixed(3));
+  }
 }
-orderModal.addEventListener('click', (e) => {
-  if (e.target === orderModal) closeOrderModal();
+
+function paint(){
+  book.textContent='';
+  if(!turn){
+    const f=el('div','sb-full'),im=new Image();im.crossOrigin='anonymous';im.src=PAGES[idx].url;im.alt=PAGES[idx].title;im.draggable=false;
+    f.appendChild(im);book.appendChild(f);sb3d.style.setProperty('--shade','0');
+  }else{
+    const next=turn.dir==='next';
+    book.appendChild(halfEl('left',next?turn.from:turn.to));
+    book.appendChild(halfEl('right',next?turn.to:turn.from));
+    book.appendChild(buildCurl(turn.dir,turn.from,turn.to));
+    applyTurn(turn.t);
+  }
+  const a=el('button','sb-zone sb-prev'),b=el('button','sb-zone sb-next');
+  a.setAttribute('aria-label','previous page');b.setAttribute('aria-label','next page');
+  book.appendChild(a);book.appendChild(b);
+  sb3d.style.setProperty('--bw',book.clientWidth+'px');
+  capBox.textContent='';const p=el('p','sb-caption');p.textContent=PAGES[turn?turn.to:idx].title;capBox.appendChild(p);
+  marks();syncZoomLayer();placeLoupe();
+}
+
+let spring=null,raf=null,last=0;
+function animateTo(target,onDone,k=170,c=26){spring={kind:'spring',v:0,target,done:onDone,k,c};kick()}
+function tweenTo(target,dur,onDone){spring={kind:'tween',from:turn?turn.t:0,target,dur,e:0,done:onDone};kick()}
+function tick(now){
+  raf=null;const dt=Math.min(0.032,(now-last)/1000||0.016);last=now;
+  if(spring&&turn){
+    const s=spring;
+    if(s.kind==='tween'){
+      s.e+=dt;const k=Math.min(1,s.e/s.dur);turn.t=s.from+(s.target-s.from)*k;applyTurn(turn.t);
+      if(k>=1){spring=null;s.done&&s.done()}
+    }else{
+      const x=turn.t-s.target;s.v+=(-s.k*x-s.c*s.v)*dt;turn.t+=s.v*dt;
+      if(Math.abs(turn.t-s.target)<0.002&&Math.abs(s.v)<0.02){turn.t=s.target;spring=null;applyTurn(turn.t);s.done&&s.done()}else applyTurn(turn.t);
+    }
+  }
+  const vm=viewSpring(),lm=loupeEase();
+  if((spring||vm||lm)&&raf===null)raf=requestAnimationFrame(tick);
+}
+function kick(){if(raf===null){last=performance.now();raf=requestAnimationFrame(tick)}}
+
+const view={rx:0,ry:0,z:1,trx:0,try_:0,tz:1};
+function applyView(){
+  sb3d.style.setProperty('--rx',view.rx.toFixed(2)+'deg');
+  sb3d.style.setProperty('--ry',view.ry.toFixed(2)+'deg');
+  sb3d.style.setProperty('--zoom',view.z.toFixed(3));
+  placeLoupe();
+}
+function viewSpring(){
+  let moved=false;
+  for(const [k,t] of [['rx','trx'],['ry','try_'],['z','tz']]){
+    const d=view[t]-view[k];if(Math.abs(d)>.0006){view[k]+=d*.14;moved=true}else view[k]=view[t];
+  }
+  if(moved)applyView();return moved;
+}
+function setView(rx,ry,z){
+  view.trx=Math.max(-4.5,Math.min(4.5,rx));view.try_=Math.max(-7,Math.min(7,ry));view.tz=Math.max(.9,Math.min(1.5,z));
+  kick();syncZoom();
+}
+addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||drag)return;
+  const r=book.getBoundingClientRect();if(!r.width)return;
+  setView(-Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height*.9)))*4.5,Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.62)))*7,view.tz);
+},{passive:true});
+
+let drag=null;
+stage.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  const onBook=e.target.closest('.sb-zone');if(!onBook)return;
+  e.preventDefault();stage.setPointerCapture(e.pointerId);hint.classList.add('gone');
+  const r=book.getBoundingClientRect(),dir=(e.clientX-r.left)/r.width>.5?'next':'prev';
+  startTurn(dir,0);drag={dir,x0:e.clientX,w:r.width,moved:0};
 });
-orderForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('custName').value.trim();
-  const mobile = document.getElementById('custMobile').value.trim();
-  const colour = document.getElementById('bagColour').value;
-  const size = document.getElementById('bagSize').value;
-  const qty = document.getElementById('bagQty').value.trim();
-  const address = document.getElementById('custAddress').value.trim();
-  const notes = document.getElementById('orderNotes').value.trim() || 'None';
+stage.addEventListener('pointermove',e=>{
+  if(!drag||!turn)return;
+  const dx=e.clientX-drag.x0;drag.moved=Math.max(drag.moved,Math.abs(dx));
+  turn.t=Math.max(0,Math.min(1,(drag.dir==='next'?-dx:dx)/(drag.w*.62)));applyTurn(turn.t);
+});
+function endDrag(){
+  if(!drag)return;const d=drag;drag=null;if(!turn)return;
+  if(d.moved<6||turn.t>.42){animateTo(1,()=>{idx=turn.to;turn=null;paint()})}
+  else{animateTo(0,()=>{turn=null;paint()})}
+}
+stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
 
-  if (!name || !mobile || !qty || Number(qty) < 1 || !address) {
-    formError.style.display = 'block';
+function startTurn(dir,t){spring=null;if(turn){idx=turn.to;turn=null}turn={dir,from:idx,to:dir==='next'?(idx+1)%M:(idx-1+M)%M,t};paint()}
+function step(dir){if(turn){idx=turn.to;turn=null}startTurn(dir,0);animateTo(1,()=>{idx=turn.to;turn=null;paint()})}
+document.getElementById('sbLeft').onclick=()=>step('prev');
+document.getElementById('sbRight').onclick=()=>step('next');
+document.getElementById('heroDown').onclick=()=>document.getElementById('rohixionx-bags').scrollIntoView({behavior:'smooth'});
+
+const loupe=document.getElementById('loupe'),zoomWrap=document.getElementById('zoomWrap'),zoomInner=document.getElementById('zoomInner');
+const loupeBtn=document.getElementById('loupeBtn'),zInBtn=document.getElementById('zIn'),zOutBtn=document.getElementById('zOut'),zRead=document.getElementById('zRead');
+let loupeOn=true,lx=null,ly=null,lgrab=null,lTarget=null;
+function syncZoomLayer(){zoomInner.textContent='';for(const c of book.children){if(!c.classList.contains('sb-zone'))zoomInner.appendChild(c.cloneNode(true))}}
+function restLoupe(){const bw=book.clientWidth,bh=book.clientHeight;if(!bw)return;lx=bw*.88;ly=bh*.855;placeLoupe()}
+function placeLoupe(){
+  if(lx===null)return;const bw=book.clientWidth,bh=book.clientHeight;if(!bw)return;
+  const R=Math.round(Math.max(150,Math.min(240,bw*.22)))/2,bez=R*2*.058;
+  loupe.style.setProperty('--lr',R*2+'px');
+  loupe.style.transform='translate3d('+(lx-R).toFixed(1)+'px,'+(ly-R).toFixed(1)+'px,0)';
+  loupe.classList.toggle('on',loupeOn);
+  const z=view.z,cx=bw/2,cy=bh/2,px=cx+(lx-cx)/z,py=cy+(ly-cy)/z,s=2.2*z;
+  zoomWrap.style.opacity=loupeOn?'1':'0';
+  const mask='radial-gradient(circle '+(R-bez).toFixed(1)+'px at '+lx.toFixed(1)+'px '+ly.toFixed(1)+'px,#000 calc(100% - 1px),transparent 100%)';
+  zoomWrap.style.webkitMaskImage=mask;zoomWrap.style.maskImage=mask;
+  zoomInner.style.transform='translate('+(lx-px*s).toFixed(1)+'px,'+(ly-py*s).toFixed(1)+'px) scale('+s.toFixed(4)+')';
+}
+function loupeEase(){if(!lTarget)return false;lx+=(lTarget.x-lx)*.17;ly+=(lTarget.y-ly)*.17;placeLoupe();return true}
+loupe.addEventListener('pointerdown',e=>{if(!loupeOn||e.button!==0)return;e.preventDefault();e.stopPropagation();lgrab={cx:e.clientX,cy:e.clientY,lx0:lx,ly0:ly};loupe.classList.add('held');loupe.setPointerCapture(e.pointerId)});
+loupe.addEventListener('pointermove',e=>{if(!lgrab)return;lx=lgrab.lx0+(e.clientX-lgrab.cx);ly=lgrab.ly0+(e.clientY-lgrab.cy);placeLoupe()});
+loupe.addEventListener('pointerup',()=>{lgrab=null;loupe.classList.remove('held')});
+loupeBtn.onclick=()=>{loupeOn=!loupeOn;loupeBtn.setAttribute('aria-pressed',String(loupeOn));placeLoupe()};
+function syncZoom(){zRead.textContent=Math.round(view.tz*100)+'%';zOutBtn.disabled=view.tz<=.901;zInBtn.disabled=view.tz>=1.499}
+zInBtn.onclick=()=>setView(view.trx,view.try_,view.tz*1.15);
+zOutBtn.onclick=()=>setView(view.trx,view.try_,view.tz/1.15);
+
+const plateList=document.getElementById('plateList');
+PAGES.forEach((p,i)=>{
+  const li=el('li'),b=el('button','plate');
+  b.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t"></span><span class="p"></span>';
+  b.querySelector('.t').textContent=p.title;b.querySelector('.p').textContent=p.place;
+  b.onclick=()=>{idx=i;turn=null;paint();document.getElementById('sketchbook').scrollIntoView({behavior:'smooth',block:'center'})};
+  li.appendChild(b);plateList.appendChild(li);
+});
+function marks(){plateList.querySelectorAll('.plate').forEach((b,i)=>b.setAttribute('aria-current',i===idx?'true':'false'))}
+
+/* ---------------- Order modal + WhatsApp integration ---------------- */
+const WHATSAPP_NUMBER='916388848005';
+const modal=document.getElementById('orderModal');
+const orderForm=document.getElementById('orderForm');
+const formError=document.getElementById('formError');
+const bagColourSelect=document.getElementById('bagColour');
+
+document.querySelectorAll('[data-bag-colour]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    bagColourSelect.value=btn.getAttribute('data-bag-colour')||'Black';
+    formError.textContent='';
+    modal.classList.add('open');
+    document.getElementById('custName').focus();
+  });
+});
+document.getElementById('orderClose').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+
+orderForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('custName').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const colour=bagColourSelect.value;
+  const size='Medium';
+  const qty=document.getElementById('bagQty').value.trim();
+  const address=document.getElementById('deliveryAddress').value.trim();
+  const notes=document.getElementById('orderNotes').value.trim()||'None';
+
+  if(!name||!phone||!qty||Number(qty)<1||!address){
+    formError.textContent='Please fill in Customer Name, Mobile Number, Quantity, and Delivery Address.';
     return;
   }
-  formError.style.display = 'none';
+  formError.textContent='';
 
-  const message = [
+  const message=[
     'Hello ROHIXIONX!',
     'I want to place a paper bag order.',
-    '',
-    `Customer Name: ${name}`,
-    `Mobile Number: ${mobile}`,
+    'Customer Name: '+name,
+    'Mobile Number: '+phone,
     'Product: Paper Bag',
-    `Colour: ${colour}`,
-    `Size: ${size}`,
-    `Quantity: ${qty}`,
-    `Delivery Address: ${address}`,
-    `Additional Notes: ${notes}`,
-    '',
+    'Colour: '+colour,
+    'Size: '+size,
+    'Quantity: '+qty,
+    'Delivery Address: '+address,
+    'Additional Notes: '+notes,
     'Please confirm my order and total price.',
     'Thank you!',
     'ROHIXIONX Customer'
   ].join('\n');
 
-  const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
-  window.open(waUrl, '_blank', 'noopener,noreferrer');
+  const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(message);
+  window.open(url,'_blank','noopener,noreferrer');
 });
 
-/* ---------------- Sketchbook Engine ---------------- */
-const BASE = 'https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/';
-const PAGES = [
-  {file:'marina-bay-sands.png',   title:'Marina Bay Sands',          place:'Bayfront'},
-  {file:'gardens-by-the-bay.png', title:'Gardens by the Bay',        place:'Supertree Grove'},
-  {file:'merlion.png',            title:'The Merlion',               place:'Merlion Park'},
-  {file:'buddha-tooth.png',       title:'Buddha Tooth Relic Temple', place:'Chinatown'},
-  {file:'joo-chiat.png',          title:'Joo Chiat Shophouses',      place:'Katong'},
-  {file:'lau-pa-sat.png',         title:'Lau Pa Sat',                place:'Raffles Quay'},
-  {file:'marina-bay-skyline.png', title:'Marina Bay Skyline',        place:'The Bay'},
-  {file:'singapore-river.png',    title:'Singapore River',           place:'Boat Quay'},
-  {file:'botanic-gardens.png',    title:'Botanic Gardens',           place:'Tanglin'}
-];
-PAGES.forEach(p => p.url = BASE + p.file);
-
-const M = PAGES.length, LAND = 6;
-const wrap = document.getElementById('sbWrap');
-const stage = document.getElementById('sbStage');
-const sb3d = document.getElementById('sb3d');
-const book = document.getElementById('sbBook');
-const capBox = document.getElementById('sbCaptions');
-const hint = document.getElementById('sbHint');
-const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const N = 18, SPAN = 0.449, BETA = 0.60;
-let idx = 0, turn = null, strips = [];
-
-function el(t, c) { const e = document.createElement(t); if (c) e.className = c; return e; }
-function imgEl(i, side) {
-  const im = new Image(); im.crossOrigin = 'anonymous';
-  im.className = 'sb-half-img ' + side; im.draggable = false; im.alt = ''; im.src = PAGES[i].url;
-  return im;
-}
-function halfEl(pos, i) {
-  const d = el('div', 'sb-half ' + pos);
-  d.appendChild(imgEl(i, pos));
-  d.appendChild(el('div', 'gutter-shade ' + pos));
-  return d;
-}
-function buildCurl(dir, from, to) {
-  strips = [];
-  const c = el('div', 'curl ' + dir);
-  c.style.setProperty('--n', N);
-  c.style.setProperty('--span', SPAN);
-  let host = c;
-  for (let i = 0; i < N; i++) {
-    const s = el('div', 'strip');
-    s.style.setProperty('--i', i);
-    const gut = 'calc(var(--bw) * 0.5)';
-    const sw = 'calc(var(--bw) * ' + SPAN + ' / ' + N + ')';
-    const A = 'calc(-1 * (' + gut + ' + ' + i + ' * ' + sw + '))';
-    const B = 'calc(' + (i + 1) + ' * ' + sw + ' - ' + gut + ')';
-    const f = el('div', 'face front'), b = el('div', 'face back');
-    const dress = (e, url, px) => { e.style.backgroundImage = 'url(' + url + ')'; e.style.backgroundPositionX = px; };
-    dress(f, PAGES[from].url, dir === 'next' ? A : B);
-    dress(b, PAGES[to].url, dir === 'next' ? B : A);
-    f.appendChild(el('div', 'sh')); f.appendChild(el('div', 'gl'));
-    b.appendChild(el('div', 'sh')); b.appendChild(el('div', 'gl'));
-    s.appendChild(f); s.appendChild(b);
-    if (i === N - 1) s.classList.add('edge');
-    host.appendChild(s); host = s;
-    strips.push(s);
-  }
-  return c;
-}
-function applyTurn(t) {
-  const th = Math.PI * t, beta = BETA * Math.sin(Math.PI * t), D = 180 / Math.PI;
-  const tt = th + beta, td = 2 * beta / N;
-  sb3d.style.setProperty('--tt', (tt * D).toFixed(2) + 'deg');
-  sb3d.style.setProperty('--td', (td * D).toFixed(3) + 'deg');
-  sb3d.style.setProperty('--shade', Math.sin(Math.PI * t).toFixed(3));
-  fadeCaption(t);
-  for (let i = 0; i < strips.length; i++) {
-    const l1 = Math.abs(Math.cos(tt - i * td));
-    const l2 = Math.abs(Math.cos(tt - (i + 1) * td));
-    const st = strips[i].style;
-    st.setProperty('--lit', l1.toFixed(3));
-    st.setProperty('--a1', ((1 - l1) * .62).toFixed(3));
-    st.setProperty('--a2', ((1 - l2) * .62).toFixed(3));
-  }
-}
-function paint() {
-  book.textContent = '';
-  if (!turn) {
-    const f = el('div', 'sb-full');
-    const im = new Image(); im.crossOrigin = 'anonymous';
-    im.src = PAGES[idx].url; im.alt = PAGES[idx].title; im.draggable = false;
-    f.appendChild(im); book.appendChild(f);
-    sb3d.style.setProperty('--shade', '0');
-  } else {
-    const next = turn.dir === 'next';
-    book.appendChild(halfEl('left', next ? turn.from : turn.to));
-    book.appendChild(halfEl('right', next ? turn.to : turn.from));
-    book.appendChild(buildCurl(turn.dir, turn.from, turn.to));
-    applyTurn(turn.t);
-  }
-  const a = el('button', 'sb-zone sb-prev'), b = el('button', 'sb-zone sb-next');
-  a.setAttribute('aria-label', 'previous page'); b.setAttribute('aria-label', 'next page');
-  book.appendChild(a); book.appendChild(b);
-  layout(); caption(); marks();
-  syncZoomLayer(); placeLoupe();
-}
-let capOut = null, capIn = null;
-function caption() {
-  capBox.textContent = ''; capOut = capIn = null;
-  if (turn) {
-    capOut = el('p', 'sb-caption live'); capOut.textContent = PAGES[turn.from].title; capBox.appendChild(capOut);
-    capIn = el('p', 'sb-caption live'); capIn.textContent = PAGES[turn.to].title; capBox.appendChild(capIn);
-    fadeCaption(turn.t);
-  } else {
-    const p = el('p', 'sb-caption'); p.textContent = PAGES[idx].title; capBox.appendChild(p);
-  }
-}
-function fadeCaption(t) {
-  if (!capOut || !capIn) return;
-  capOut.style.opacity = (1 - Math.max(0, Math.min(1, (t - 0.10) / 0.28))).toFixed(3);
-  capIn.style.opacity = Math.max(0, Math.min(1, (t - 0.56) / 0.30)).toFixed(3);
-}
-function layout() { sb3d.style.setProperty('--bw', book.clientWidth + 'px'); }
-addEventListener('resize', layout);
-
-let spring = null, raf = null, last = 0;
-function animateTo(target, onDone, stiff, damp) {
-  spring = {kind:'spring', v:0, target, done:onDone, k:stiff || 150, c:damp || 22}; kick();
-}
-function tick(now) {
-  raf = null;
-  const dt = Math.min(0.032, (now - last) / 1000 || 0.016); last = now;
-  if (spring && turn) {
-    const s = spring, x = turn.t - s.target;
-    s.v += (-s.k * x - s.c * s.v) * dt;
-    turn.t += s.v * dt;
-    if (Math.abs(turn.t - s.target) < 0.002 && Math.abs(s.v) < 0.02) {
-      turn.t = s.target; spring = null; applyTurn(turn.t); s.done && s.done();
-    } else applyTurn(turn.t);
-  }
-  viewSpring();
-  const lmoved = loupeEase();
-  if ((spring || viewActive || lmoved) && raf === null) raf = requestAnimationFrame(tick);
-}
-function kick() { if (raf === null) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-
-const TILT_X = 4.5, TILT_Y = 7, ZOOM_MIN = 0.9, ZOOM_MAX = 1.5;
-const view = {rx:0, ry:0, z:1, trx:0, try_:0, tz:1};
-let viewActive = false, lastZ = 1;
-function applyView() {
-  sb3d.style.setProperty('--rx', view.rx.toFixed(2) + 'deg');
-  sb3d.style.setProperty('--ry', view.ry.toFixed(2) + 'deg');
-  sb3d.style.setProperty('--zoom', view.z.toFixed(3));
-  if (view.z !== lastZ) { lastZ = view.z; placeLoupe(); }
-}
-function viewSpring() {
-  let moved = false;
-  for (const [k, t] of [['rx','trx'],['ry','try_'],['z','tz']]) {
-    const d = view[t] - view[k];
-    if (Math.abs(d) > 0.0006) { view[k] += d * 0.14; moved = true; } else view[k] = view[t];
-  }
-  if (moved) applyView();
-  viewActive = moved; return moved;
-}
-function setView(rx, ry, z) {
-  view.trx = Math.max(-TILT_X, Math.min(TILT_X, rx));
-  view.try_ = Math.max(-TILT_Y, Math.min(TILT_Y, ry));
-  view.tz = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
-  viewActive = true; kick(); syncZoom();
-}
-function tiltTo(cx, cy) {
-  if (drag) return;
-  const r = book.getBoundingClientRect(); if (!r.width) return;
-  const nx = Math.max(-1, Math.min(1, (cx - (r.left + r.width / 2)) / (r.width * 0.62)));
-  const ny = Math.max(-1, Math.min(1, (cy - (r.top + r.height / 2)) / (r.height * 0.9)));
-  setView(-ny * TILT_X, nx * TILT_Y, view.tz);
-}
-addEventListener('pointermove', e => { if (e.pointerType !== 'touch') tiltTo(e.clientX, e.clientY); }, {passive:true});
-addEventListener('pointerout', e => { if (!e.relatedTarget) setView(0, 0, view.tz); });
-stage.addEventListener('dblclick', () => setView(view.trx, view.try_, 1));
-
-let drag = null;
-function hideHint() { hint.classList.add('gone'); }
-stage.addEventListener('pointerdown', e => {
-  if (e.button !== 0) return;
-  e.preventDefault();
-  const onBook = e.target.closest('.sb-zone');
-  stage.setPointerCapture(e.pointerId); hideHint();
-  if (!onBook) return;
-  const r = book.getBoundingClientRect();
-  const dir = (e.clientX - r.left) / r.width > 0.5 ? 'next' : 'prev';
-  startTurn(dir, 0);
-  drag = {dir, x0:e.clientX, w:r.width, moved:0, vel:0, tPrev:performance.now()};
-});
-stage.addEventListener('pointermove', e => {
-  if (!drag) return;
-  const dx = e.clientX - drag.x0;
-  drag.moved = Math.max(drag.moved, Math.abs(dx));
-  const t = Math.max(0, Math.min(1, (drag.dir === 'next' ? -dx : dx) / (drag.w * 0.62)));
-  const now = performance.now();
-  drag.vel = (t - (turn ? turn.t : 0)) / Math.max(0.001, (now - drag.tPrev) / 1000);
-  drag.tPrev = now;
-  if (turn) { turn.t = t; applyTurn(t); }
-});
-function endDrag() {
-  if (!drag) return;
-  const d = drag; drag = null; if (!turn) return;
-  if (d.moved < 6 || turn.t > 0.42 || d.vel > 1.1) commit(); else cancel();
-}
-stage.addEventListener('pointerup', endDrag);
-stage.addEventListener('pointercancel', endDrag);
-
-function startTurn(dir, t) {
-  spring = null;
-  if (turn) { idx = turn.to; turn = null; }
-  shoveLoupe(dir);
-  const from = idx;
-  turn = {dir, from, to: dir === 'next' ? (from + 1) % M : (from - 1 + M) % M, t: t || 0};
-  paint();
-}
-function commit() {
-  if (!turn) return;
-  if (REDUCED) { idx = turn.to; turn = null; paint(); return; }
-  animateTo(1, () => { idx = turn.to; turn = null; paint(); }, 170, 26); kick();
-}
-function cancel() {
-  if (!turn) return;
-  animateTo(0, () => { turn = null; paint(); }, 150, 24); kick();
-}
-function step(dir) { if (turn) { idx = turn.to; turn = null; } startTurn(dir, 0); commit(); }
-function goTo(i) {
-  if (i === idx) return;
-  if (turn) { idx = turn.to; turn = null; }
-  const fwd = (i - idx + M) % M, back = (idx - i + M) % M;
-  if (Math.min(fwd, back) === 1) { step(fwd === 1 ? 'next' : 'prev'); return; }
-  idx = i; paint();
-}
-document.getElementById('sbLeft').onclick = () => step('prev');
-document.getElementById('sbRight').onclick = () => step('next');
-document.getElementById('heroDown').onclick = () => document.getElementById('rohixionx-bags').scrollIntoView({behavior:'smooth'});
-
-const loupe = document.getElementById('loupe');
-const zRead = document.getElementById('zRead');
-const loupeBtn = document.getElementById('loupeBtn');
-const zInBtn = document.getElementById('zIn'), zOutBtn = document.getElementById('zOut');
-const zoomWrap = document.getElementById('zoomWrap'), zoomInner = document.getElementById('zoomInner');
-const MAG = 2.3;
-let loupeOn = true, lx = null, ly = null, lgrab = null, lTarget = null;
-
-function loupeSize() { return Math.round(Math.max(165, Math.min(262, book.clientWidth * 0.235))); }
-function bookBox() { return {x:0, y:0, w:book.clientWidth, h:book.clientHeight}; }
-function restLoupe() { const b = bookBox(); lx = b.x + b.w * 0.88; ly = b.y + b.h * 0.855; placeLoupe(); }
-function syncZoomLayer() {
-  zoomInner.textContent = '';
-  for (const c of book.children) { if (!c.classList.contains('sb-zone')) zoomInner.appendChild(c.cloneNode(true)); }
-}
-function placeLoupe() {
-  if (lx === null) return;
-  const B = bookBox(), bw = B.w, bh = B.h; if (!bw) return;
-  const R = loupeSize() / 2, bez = R * 2 * 0.058;
-  loupe.style.setProperty('--lr', R * 2 + 'px');
-  loupe.style.transform = 'translate3d(' + (lx - R).toFixed(1) + 'px,' + (ly - R).toFixed(1) + 'px,0)';
-  if (loupeOn) loupe.classList.add('on');
-  const z = view.z, cx = bw / 2, cy = bh / 2;
-  const x0 = cx + (bw * .051 - cx) * z, x1 = cx + (bw * .949 - cx) * z;
-  const y0 = cy + (bh * .218 - cy) * z, y1 = cy + (bh * .782 - cy) * z;
-  const nx = Math.max(x0, Math.min(lx, x1)), ny = Math.max(y0, Math.min(ly, y1));
-  const inside = (lx > x0 && lx < x1 && ly > y0 && ly < y1) ? Math.min(lx - x0, x1 - lx, ly - y0, y1 - ly) : -Math.hypot(lx - nx, ly - ny);
-  const k = Math.max(0, Math.min(1, (inside + R * 0.30) / (R * 0.55)));
-  zoomWrap.style.opacity = (loupeOn ? k : 0).toFixed(3);
-  if (k <= 0.002) return;
-  const r = (R - bez).toFixed(1);
-  const mask = 'radial-gradient(circle ' + r + 'px at ' + lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px,#000 calc(100% - 1px),transparent 100%)';
-  zoomWrap.style.webkitMaskImage = mask; zoomWrap.style.maskImage = mask;
-  const px = cx + (lx - cx) / z, py = cy + (ly - cy) / z, s = MAG * z;
-  zoomInner.style.transform = 'translate(' + (lx - px * s).toFixed(1) + 'px,' + (ly - py * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
-}
-function shoveLoupe(dir) {
-  if (!loupeOn || lx === null || lgrab) return;
-  const b = bookBox();
-  const nx = (b.w / 2 + (lx - b.x - b.w / 2) / view.z) / b.w;
-  const ny = (b.h / 2 + (ly - b.y - b.h / 2) / view.z) / b.h;
-  if (nx < 0.02 || nx > 0.98 || ny < 0.17 || ny > 0.83) return;
-  lTarget = {x: b
+paint();applyView();syncZoom();restLoupe();
+addEventListener('resize',()=>{sb3d.style.setProperty('--bw',book.clientWidth+'px');restLoupe()});
+</script>
+</body>
+</html>
