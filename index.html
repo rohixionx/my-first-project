@@ -1,477 +1,949 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#17150f">
 <title>ROHIXIONX — By Rohit</title>
-<meta name="description" content="ROHIXIONX — Luxury paper goods, thoughtful design and craftsmanship.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+<meta name="description" content="ROHIXIONX — Dream • Shop • Repeat. Founded by Rohit. Handcrafted sketchbook, cinematic packaging film, and premium Medium Chart Paper Bags.">
+<script>
+/* Preserve crossOrigin="anonymous" for Supabase storage images */
+function __threeuiStorageImage(...args){
+  const image=new Image(...args);
+  const property=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");
+  Object.defineProperty(image,"src",{
+    configurable:true,
+    get(){return property.get.call(this)},
+    set(value){
+      try{
+        const url=new URL(value,document.baseURI);
+        if(this.crossOrigin===null&&(url.href.startsWith("https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/")||url.origin===new URL(document.baseURI).origin)){
+          this.crossOrigin="anonymous";
+        }
+      }catch{}
+      property.set.call(this,value);
+    }
+  });
+  return image;
+}
+</script>
 <style>
-:root {
-  --dark:#17150f;
-  --dark2:#242016;
-  --gold:#c6a15b;
-  --gold-light:#e8d2a0;
-  --ivory:#f3eee3;
-  --muted:#a9a18f;
-  --line:rgba(198,161,91,.25);
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;
+  src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;
+  src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 600;font-display:swap;
+  src:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/dcec2e68141a33903e3b6cc1/newsreader.woff2) format('woff2')}
+
+:root{
+  --paper:#ece7dc;
+  --paper-soft:#f6f2e8;
+  --ink:#2b2721;
+  --ink-soft:rgba(43,39,33,.62);
+  --ink-faint:rgba(43,39,33,.38);
+  --hairline:rgba(43,39,33,.14);
+  --earth:#9a6a3e;
+  --gold:#c99e48;
+  --gold-bright:#f7de9b;
+  --gold-deep:#5e3d18;
+  --brand-black:#141210;
+  --brand-green:#1f4331;
+  --display:'Instrument Serif',"New York",Georgia,'Times New Roman',serif;
+  --font:'Newsreader',"New York",Georgia,'Times New Roman',serif;
+  --track-caps:.24em;
+  --track-nav:.06em;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 body{
-  background:var(--dark);
-  color:var(--ivory);
-  font-family:"DM Sans",sans-serif;
-  overflow-x:hidden;
+  font-family:var(--font);font-weight:400;background:var(--paper);color:var(--ink);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--gold);color:#17150f}
+button{font:inherit}
+::selection{background:rgba(43,39,33,.85);color:var(--paper)}
 
-.topline{
-  height:3px;
-  background:linear-gradient(90deg,#6d4b20,var(--gold-light),#6d4b20);
+/* ---------------- painted watercolor ground ---------------- */
+.wash{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/bg-wash.jpg) center top / cover no-repeat;
+  opacity:.85;
 }
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(23,21,15,.94);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);
+.wash:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(236,231,220,.25) 0%,rgba(236,231,220,.72) 58%,var(--paper) 88%);
 }
-.nav{
-  max-width:1250px;margin:auto;padding:17px 5%;
-  display:flex;align-items:center;justify-content:space-between;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-mark{
-  width:43px;height:43px;border:1px solid var(--gold);
-  border-radius:50%;display:grid;place-items:center;
-  color:var(--gold);font-family:Georgia,serif;font-size:17px;
-}
-.brand-name{font-family:"Cormorant Garamond",serif;font-size:24px;letter-spacing:3px}
-.brand-tag{font-size:8px;letter-spacing:3px;color:var(--gold)}
-.nav-links{display:flex;gap:30px;align-items:center}
-.nav-links a{
-  font-size:10px;letter-spacing:2px;text-transform:uppercase;
-  color:#d4cbb8;transition:.3s;
-}
-.nav-links a:hover{color:var(--gold)}
-.menu-btn{display:none;background:none;border:0;color:var(--gold);font-size:24px}
 
+/* ---------------- animated royal gold logo effects ---------------- */
+@keyframes rxShimmerSweep{
+  0%{transform:translateX(-140%) rotate(22deg)}
+  48%,100%{transform:translateX(155%) rotate(22deg)}
+}
+@keyframes rxRimBreathe{
+  0%,100%{box-shadow:inset 0 0 0 2px rgba(154,106,62,.20),0 2px 10px rgba(154,106,62,.16),0 0 0 0 rgba(201,158,72,.28)}
+  50%{box-shadow:inset 0 0 0 2px rgba(201,158,72,.34),0 4px 16px rgba(154,106,62,.28),0 0 14px 1px rgba(201,158,72,.32)}
+}
+.rx-shimmer{
+  position:relative;overflow:hidden;
+}
+.rx-shimmer::after{
+  content:"";position:absolute;inset:-45%;pointer-events:none;z-index:3;
+  background:linear-gradient(110deg,transparent 38%,rgba(255,246,214,.62) 50%,transparent 62%);
+  transform:translateX(-140%) rotate(22deg);
+  animation:rxShimmerSweep 4.2s cubic-bezier(.22,1,.36,1) infinite;
+}
+@media (prefers-reduced-motion:reduce){
+  .rx-shimmer::after{animation:none;display:none}
+}
+
+/* ---------------- top bar (parchment-harmonized ROHIXIONX lockup) ---------------- */
+.top{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding-inline:clamp(16px,4vw,48px);padding-block:14px 54px;pointer-events:none;text-align:center;
+}
+.top>*{pointer-events:auto}
+.top:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(240,236,226,.95),rgba(240,236,226,.74) 48%,rgba(240,236,226,0));
+  -webkit-backdrop-filter:blur(14px) saturate(.95);backdrop-filter:blur(14px) saturate(.95);
+  -webkit-mask-image:linear-gradient(180deg,#000 46%,transparent);
+  mask-image:linear-gradient(180deg,#000 46%,transparent);
+}
+.brand-lockup{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:5px 16px 5px 6px;border-radius:999px;
+  background:rgba(247,243,234,.72);
+  border:1px solid rgba(154,106,62,.30);
+  box-shadow:0 4px 18px rgba(43,39,33,.07);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .28s ease;
+}
+.brand-lockup:hover{
+  transform:translateY(-2px);
+  border-color:rgba(201,158,72,.68);
+  box-shadow:0 8px 24px rgba(154,106,62,.16);
+}
+.rx-emblem{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#fdf9f0 0%,#ece3cf 100%);
+  border:1.5px solid var(--gold);
+  animation:rxRimBreathe 4.2s ease-in-out infinite;
+}
+.rx-emblem svg{width:100%;height:100%;display:block}
+.brand-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.top .name{
+  font-family:var(--display);font-size:clamp(22px,2.2vw,28px);letter-spacing:.08em;
+  white-space:nowrap;line-height:1;color:var(--ink);
+}
+.brand-tagline{
+  font-size:9px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--earth);margin-top:3px;font-weight:500;
+}
+.top nav{
+  display:flex;gap:clamp(12px,2vw,24px);font-size:14.5px;align-items:center;
+  letter-spacing:var(--track-nav);font-weight:300;flex-wrap:wrap;justify-content:center;
+}
+.top nav a{color:var(--ink-soft);transition:color .2s}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.top nav .top-socials{
+  display:flex;align-items:center;gap:11px;margin-left:2px;padding-left:clamp(10px,1.5vw,18px);
+  border-left:1px solid var(--hairline);
+}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:4px;color:var(--ink-soft);transition:color .2s}
+.icon-btn:hover{color:var(--earth)}
+.top .icon-btn svg{width:16px;height:16px;display:block}
+@media (max-width:640px){
+  .top{padding-inline:12px;padding-block:11px 44px;gap:7px}
+  .rx-emblem{width:35px;height:35px}
+  .top .name{font-size:19px}
+  .brand-tagline{font-size:7.5px;letter-spacing:.2em}
+  .top nav{gap:10px;font-size:12.5px}
+  .top nav .top-socials{gap:8px;padding-left:8px}
+  .top .icon-btn{padding:2px}
+  .top .icon-btn svg{width:14px;height:14px}
+}
+
+/* ---------------- hero (original 9-plate sketchbook) ---------------- */
 .hero{
-  min-height:690px;position:relative;display:grid;place-items:center;
-  text-align:center;padding:100px 20px 70px;overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 55%,rgba(181,137,65,.19),transparent 42%),
-    linear-gradient(180deg,rgba(18,17,12,.75),rgba(18,17,12,.94)),
-    url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85") center/cover;
+  position:relative;display:grid;justify-items:center;align-content:center;
+  min-height:100svh;overflow-anchor:none;
+  padding:clamp(128px,15svh,166px) 0 clamp(72px,10svh,120px);
 }
-.hero:before{
-  content:"";position:absolute;inset:18px;border:1px solid rgba(198,161,91,.22);
+.botany{
+  position:absolute;bottom:0;width:clamp(120px,15vw,250px);opacity:.5;
+  pointer-events:none;user-select:none;z-index:0;
+}
+.botany.l{left:clamp(-40px,-1vw,0px);bottom:2%}
+.botany.r{right:clamp(-30px,0vw,10px);bottom:-2%;width:clamp(100px,12vw,200px)}
+@media (max-width:900px){.botany{display:none}}
+
+.hero-kicker{
+  font-size:12px;font-weight:400;letter-spacing:var(--track-caps);text-align:center;
+  color:var(--ink-soft);margin:0 0 clamp(22px,3.4vh,40px);text-transform:uppercase;
+}
+.hero-down{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);border:0;background:transparent;
+  padding:10px 14px;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  animation:cue-breathe 2.6s ease-in-out infinite;z-index:3;
+}
+.hero-down:hover{animation:none;opacity:1}
+@keyframes cue-breathe{0%,100%{opacity:.15}50%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.hero-down{animation:none;opacity:.5}}
+
+/* ---------------- sketchbook mechanics ---------------- */
+.hero,.hero *{-webkit-user-select:none;-moz-user-select:none;user-select:none}
+.hero img{-webkit-user-drag:none;user-drag:none}
+.sb-wrap{display:grid;justify-items:center;gap:20px;width:100%;position:relative;z-index:2}
+.sb-stage{
+  display:flex;align-items:center;justify-content:center;width:100%;
+  position:relative;touch-action:pan-y;
+}
+.sb-arrow{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;padding:6px 2px;
+  border:0;background:transparent;color:var(--ink-faint);cursor:pointer;transition:color .2s;
+  -webkit-tap-highlight-color:transparent;z-index:8;
+}
+.sb-arrow:hover{color:var(--ink)}
+.sb-3d{
+  position:relative;flex:1 1;min-width:0;max-width:900px;
+  perspective:1750px;perspective-origin:50% 46%;
+}
+.sb-tilt{
+  position:relative;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--zoom,1));
+  will-change:transform;
+}
+.sb-book{position:relative;width:100%;aspect-ratio:1760/1240;transform-style:preserve-3d;z-index:1}
+.sb-cast{position:absolute;pointer-events:none;z-index:0}
+.sb-cast.ambient{
+  left:5%;right:5%;top:27%;bottom:2%;
+  background:radial-gradient(50% 50% at 50% 58%,rgba(58,44,26,.34) 0%,rgba(58,44,26,.19) 40%,rgba(58,44,26,0) 74%);
+  filter:blur(26px);opacity:calc(1 - var(--shade,0) * .42);
+}
+.sb-cast.contact{
+  left:9%;right:9%;top:62%;bottom:10%;
+  background:radial-gradient(50% 44% at 50% 42%,rgba(44,32,14,.40) 0%,rgba(44,32,14,.17) 48%,rgba(44,32,14,0) 78%);
+  filter:blur(11px);opacity:calc(1 - var(--shade,0) * .5);
+}
+.sb-cast.hair{
+  left:12%;right:12%;top:70%;bottom:17%;
+  background:radial-gradient(50% 52% at 50% 40%,rgba(40,28,10,.34) 0%,rgba(40,28,10,0) 76%);
+  filter:blur(4px);opacity:calc(1 - var(--shade,0) * .62);
+}
+.sb-full{position:absolute;inset:0}
+.sb-full img{width:100%;height:auto;display:block}
+.sb-half{position:absolute;top:0;bottom:0;width:50%;overflow-x:clip;overflow-y:visible}
+.sb-half.left{left:0}
+.sb-half.right{left:50%}
+.sb-half-img{width:200%;max-width:none;height:auto;display:block}
+.sb-half-img.right{margin-left:-100%}
+.gutter-shade{
+  position:absolute;top:var(--pg,21.8%);bottom:var(--pg,21.8%);width:46%;
+  pointer-events:none;opacity:calc(var(--shade,0) * .62);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
+}
+.gutter-shade.left{right:0;background:linear-gradient(270deg,rgba(52,38,20,.30),rgba(52,38,20,0) 82%)}
+.gutter-shade.right{left:0;background:linear-gradient(90deg,rgba(52,38,20,.24),rgba(52,38,20,0) 82%)}
+
+/* ---- turning leaf ---- */
+.curl{
+  position:absolute;top:0;height:100%;
+  width:calc(var(--bw,0px) * var(--span));
+  transform-style:preserve-3d;z-index:6;
+}
+.curl.next{left:50%;transform-origin:left center;transform:rotateY(calc(-1 * var(--tt,0deg)))}
+.curl.prev{right:50%;transform-origin:right center;transform:rotateY(var(--tt,0deg))}
+.strip{
+  position:absolute;top:0;height:100%;
+  width:calc(var(--bw,0px) * var(--span) / var(--n));
+  transform-style:preserve-3d;
+}
+.curl.next .strip{transform-origin:left center}
+.curl.prev .strip{transform-origin:right center}
+.curl.next>.strip{left:0}
+.curl.prev>.strip{right:0;left:auto}
+.curl.next .strip .strip{left:100%;transform:rotateY(var(--td,0deg))}
+.curl.prev .strip .strip{right:100%;transform:rotateY(calc(-1 * var(--td,0deg)))}
+.face{
+  position:absolute;top:0;bottom:0;left:0;right:-1.1px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background-repeat:no-repeat;background-size:var(--bw,0px) auto;
+}
+.face.back{transform:rotateY(180deg)}
+.face .sh,.face .gl{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 5.2%,#000 94.8%,transparent 100%);
+}
+.strip.edge .face .sh,.strip.edge .face .gl{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),var(--hf);
+  mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 91%,transparent 100%),var(--hf);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+}
+.curl.next .strip.edge .face.front,.curl.prev .strip.edge .face.back{--hf:linear-gradient(90deg,#000 0 22%,transparent 96%)}
+.curl.next .strip.edge .face.back,.curl.prev .strip.edge .face.front{--hf:linear-gradient(270deg,#000 0 22%,transparent 96%)}
+.face .sh{position:absolute;left:0;right:0;top:var(--pg,21.8%);bottom:var(--pg,21.8%);pointer-events:none}
+.curl.next .face.front .sh,.curl.prev .face.back .sh{background:linear-gradient(90deg,rgba(58,43,20,var(--a1,0)),rgba(58,43,20,var(--a2,0)))}
+.curl.next .face.back .sh,.curl.prev .face.front .sh{background:linear-gradient(90deg,rgba(58,43,20,var(--a2,0)),rgba(58,43,20,var(--a1,0)))}
+.face .gl{
+  position:absolute;left:0;right:0;top:var(--pg,21.8%);bottom:var(--pg,21.8%);
+  pointer-events:none;background:#fffaf0;
+  opacity:calc(var(--shade,0) * var(--lit,1) * var(--lit,1) * .20);
+}
+
+/* ---- loupe ---- */
+.loupe{
+  position:absolute;left:0;top:0;
+  width:var(--lr,270px);height:var(--lr,270px);
+  pointer-events:none;z-index:80;opacity:0;
+  transition:opacity .25s ease;will-change:transform;
+}
+.loupe.on{opacity:1}
+.loupe.held .ring{cursor:grabbing}
+.loupe .ring{
+  position:absolute;inset:0;border-radius:50%;
+  pointer-events:auto;cursor:grab;
+  padding:calc(var(--lr,270px) * .058);
+  box-shadow:0 1px 2px rgba(58,44,26,.30),0 10px 18px rgba(58,44,26,.24),0 26px 40px rgba(58,44,26,.20),0 48px 66px rgba(58,44,26,.13);
+}
+.loupe .ring:before{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(146deg,#fdf7e9 0%,#e6d7b4 14%,#b69d70 32%,#7d6740 50%,#cdbb92 66%,#f4ead3 80%,#9b8459 100%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -2px 3px rgba(70,52,26,.5);
+  -webkit-mask-image:radial-gradient(circle closest-side at 50% 50%,transparent 0 88.2%,#000 89.8% 100%);
+  mask-image:radial-gradient(circle closest-side at 50% 50%,transparent 0 88.2%,#000 89.8% 100%);
+}
+.loupe .grip{
+  position:absolute;left:50%;top:50%;
+  width:calc(var(--lr,270px) * .74);height:calc(var(--lr,270px) * .125);
+  transform-origin:0 50%;
+  transform:rotate(40deg) translate(calc(var(--lr,270px) * .33),-50%);
+  border-radius:calc(var(--lr,270px) * .06);
+  pointer-events:auto;cursor:grab;
+  background:linear-gradient(180deg,rgba(255,255,255,.46) 0 13%,rgba(255,255,255,0) 44%,rgba(0,0,0,.26) 100%),
+             linear-gradient(90deg,#d9bd82 0 14%,#a9884e 14% 20%,#6d4c2b 20% 62%,#5a3d22 62% 92%,#7a563180 92% 100%);
+  box-shadow:0 8px 15px rgba(58,44,26,.26),0 18px 26px rgba(58,44,26,.14);
+}
+.lens{
+  position:relative;display:block;width:100%;height:100%;border-radius:50%;
+  background-repeat:no-repeat;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(52,40,22,.55),inset 0 4px 12px rgba(40,30,14,.28),inset 0 -7px 16px rgba(255,250,240,.14);
+}
+.lens .mag{display:none}
+.zoomwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;opacity:0}
+.zoominner{position:absolute;inset:0;transform-origin:0 0}
+.lens:before,.lens:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.lens:before{
+  z-index:1;
+  background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 54%,rgba(58,44,26,.10) 76%,rgba(46,34,16,.34) 100%);
+  box-shadow:inset 0 0 0 2px rgba(130,162,196,.26),inset 0 0 0 4px rgba(206,158,112,.15);
+}
+.lens:after{
+  z-index:2;
+  background:radial-gradient(36% 26% at 29% 19%,rgba(255,255,255,.30),rgba(255,255,255,0) 76%),
+             radial-gradient(24% 16% at 74% 86%,rgba(255,255,255,.12),rgba(255,255,255,0) 80%),
+             linear-gradient(150deg,rgba(255,255,255,.06) 0 18%,rgba(255,255,255,0) 42%);
+}
+
+/* ---- controls ---- */
+.sb-tools{
+  display:flex;align-items:center;gap:6px;
+  border:1px solid var(--hairline);border-radius:999px;
+  padding:5px 7px;background:rgba(250,246,238,.62);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.tool{
+  width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;
+  border:0;border-radius:50%;background:transparent;color:var(--ink-soft);
+  cursor:pointer;transition:background-color .18s ease,color .18s ease;
+}
+.tool:hover{background:rgba(255,252,244,.9);color:var(--ink)}
+.tool[aria-pressed="true"]{background:rgba(154,106,62,.16);color:var(--earth)}
+.tool:disabled{opacity:.32;cursor:default;background:transparent}
+.tool svg{width:15px;height:15px;display:block}
+.tool-sep{width:1px;height:17px;background:var(--hairline);margin:0 2px}
+.zoom-read{font-size:11px;letter-spacing:.1em;color:var(--ink-faint);min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+@media (pointer:coarse){.loupe{display:none}}
+
+.sb-zone{position:absolute;top:0;bottom:0;border:0;background:transparent;cursor:grab;z-index:60;-webkit-tap-highlight-color:transparent}
+.sb-zone:active{cursor:grabbing}
+.sb-prev{left:0;width:50%}
+.sb-next{right:0;width:50%}
+.sb-captions{display:grid;justify-items:center}
+.sb-captions>*{grid-area:1/1;margin:0}
+.sb-caption{font-size:13px;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ink-soft);animation:sb-cap-in .5s ease both}
+.sb-caption.live{animation:none}
+@keyframes sb-cap-in{0%{opacity:0}}
+.sb-hint{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);transition:opacity .4s ease}
+.sb-hint.gone{opacity:0}
+.sb-wrap.intro .sb-full img,.sb-wrap.intro .sb-half-img{filter:url(#sb-mblur-1)}
+.sb-wrap.intro.b2 .sb-full img,.sb-wrap.intro.b2 .sb-half-img{filter:url(#sb-mblur-2)}
+.sb-wrap.intro .sb-caption{animation:none}
+.sb-wrap.intro .sb-caption.cap-out{display:none}
+@media (max-width:640px){
+  .hero-kicker{font-size:10.5px;letter-spacing:.16em}
+  .sb-wrap{width:100vw;margin-inline:calc(50% - 50vw)}
+  .sb-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:70;padding:12px 6px}
+  .sb-arrow.left{left:2px}
+  .sb-arrow.right{right:2px}
+  .sb-3d{max-width:none}
+  .sb-hint{font-size:9.5px;letter-spacing:.1em;padding:0 16px;text-align:center}
+}
+
+/* ---------------- painted rules + shared section labels ---------------- */
+.rule{
+  display:block;width:min(1080px,86vw);margin:clamp(34px,6vh,68px) auto;
+  height:clamp(26px,4vw,46px);
+  background:url(https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/divider.png) center / 100% auto no-repeat;
+  opacity:.5;
+}
+.rule.short{width:min(420px,52vw);opacity:.4}
+.section-label{
+  font-size:11px;letter-spacing:var(--track-caps);text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 18px;
+}
+
+/* ---------------- CINEMATIC PACKAGING FILM SECTION ---------------- */
+.film-section{
+  max-width:1080px;margin:0 auto;padding:10px clamp(20px,5vw,48px);
+}
+.film-head{
+  text-align:center;margin-bottom:clamp(22px,4vw,38px);
+}
+.film-title{
+  font-family:var(--display);font-size:clamp(30px,4vw,46px);
+  margin:0 0 8px;letter-spacing:.03em;color:var(--ink);font-weight:400;
+}
+.film-sub{
+  font-size:clamp(14.5px,1.35vw,16.5px);color:var(--ink-soft);margin:0 auto;max-width:54ch;line-height:1.6;
+}
+.film-frame{
+  position:relative;width:100%;aspect-ratio:16/9;
+  border-radius:18px;overflow:hidden;
+  border:1px solid rgba(154,106,62,.38);
+  background:#171411;
+  box-shadow:0 22px 54px rgba(43,39,33,.16),0 0 0 4px rgba(246,242,232,.7);
+}
+.film-canvas{
+  display:block;width:100%;height:100%;
+}
+.film-grain{
+  position:absolute;inset:0;pointer-events:none;z-index:2;
+  opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+.film-caption-bar{
+  position:absolute;left:20px;right:20px;bottom:18px;z-index:3;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
   pointer-events:none;
 }
-.hero-content{position:relative;max-width:850px}
-.eyebrow{
-  color:var(--gold-light);font-size:10px;letter-spacing:5px;
-  text-transform:uppercase;margin-bottom:25px;
+.film-act-tag{
+  display:inline-block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-bright);margin-bottom:4px;
 }
-.hero h1{
-  font-family:"Cormorant Garamond",serif;
-  font-size:clamp(58px,10vw,120px);font-weight:400;
-  letter-spacing:8px;line-height:.95;
-  background:linear-gradient(110deg,#94703b,#f1dca7,#b18b4c);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+.film-act-caption{
+  margin:0;font-family:var(--display);font-size:clamp(18px,2.2vw,26px);
+  color:#f6f2e8;text-shadow:0 2px 12px rgba(0,0,0,.55);line-height:1.15;
 }
-.hero-sub{
-  font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3vw,29px);
-  color:#e5dac3;margin-top:25px;font-style:italic;
+.film-progress-track{
+  position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;
+  background:rgba(246,242,232,.16);
 }
-.hero-kicker{font-size:11px;letter-spacing:2px;color:#b8ae9b;margin-top:20px}
-.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:38px}
-.btn{
-  padding:14px 24px;border:1px solid var(--gold);background:var(--gold);
-  color:#17150f;font-size:10px;letter-spacing:2px;text-transform:uppercase;
-  transition:.3s;
+.film-progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--earth),var(--gold),var(--gold-bright));
 }
-.btn:hover{background:transparent;color:var(--gold)}
-.btn-outline{background:transparent;color:var(--gold)}
-.btn-outline:hover{background:var(--gold);color:var(--dark)}
-.hero-ornament{
-  width:90px;height:1px;background:var(--gold);margin:35px auto 0;
-  position:relative;
+.film-controls{
+  margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
 }
-.hero-ornament:after{
-  content:"✦";position:absolute;left:50%;top:50%;
-  transform:translate(-50%,-50%);background:#282116;
-  padding:0 12px;color:var(--gold);
+.film-btn-group{
+  display:inline-flex;align-items:center;gap:8px;
+}
+.film-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px;border-radius:999px;
+  border:1px solid rgba(154,106,62,.32);
+  background:rgba(250,247,240,.8);color:var(--ink);
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  cursor:pointer;transition:background .2s,border-color .2s,color .2s;
+}
+.film-btn:hover{background:#fffdf8;border-color:var(--gold)}
+.film-btn svg{width:13px;height:13px;display:block}
+.film-chapters{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+}
+.chapter-pill{
+  padding:7px 13px;border-radius:999px;
+  border:1px solid var(--hairline);
+  background:rgba(250,247,240,.55);color:var(--ink-soft);
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s ease;
+}
+.chapter-pill:hover{border-color:rgba(154,106,62,.45);color:var(--ink)}
+.chapter-pill.is-active{
+  background:var(--ink);color:var(--paper-soft);border-color:var(--ink);
+}
+@media (max-width:640px){
+  .film-caption-bar{left:12px;right:12px;bottom:12px}
+  .film-controls{justify-content:center}
 }
 
-.section{padding:100px 6%;max-width:1350px;margin:auto}
-.section-head{text-align:center;margin-bottom:55px}
-.overline{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
-.section-title{
-  font:500 clamp(36px,5vw,57px)/1.1 "Cormorant Garamond",serif;
-  margin-top:12px;
+/* ---------------- ROHIXIONX PAPER BAGS SHOWCASE ---------------- */
+.bags-section{
+  max-width:1080px;margin:0 auto;padding:12px clamp(20px,5vw,48px);
 }
-.section-desc{font-size:13px;color:var(--muted);line-height:1.9;max-width:580px;margin:15px auto 0}
-.gold-line{width:55px;height:1px;background:var(--gold);margin:23px auto}
-
-/* SKETCHBOOK */
-.sketch-section{
-  background:linear-gradient(135deg,#292419,#17150f 70%);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+.bags-head{
+  text-align:center;margin-bottom:clamp(28px,5vw,48px);
 }
-.sketch-wrap{max-width:850px;margin:auto;text-align:center}
-.sketch-stage{
-  min-height:330px;display:grid;place-items:center;
-  perspective:1200px;padding:25px;
+.bags-title{
+  font-family:var(--display);font-size:clamp(32px,4.2vw,48px);
+  margin:0 0 8px;letter-spacing:.04em;color:var(--ink);font-weight:400;
 }
-.sketch-book{
-  width:min(440px,90%);height:280px;position:relative;
-  transform-style:preserve-3d;transition:transform .7s;
-  box-shadow:0 25px 60px #0008;
+.bags-sub{
+  font-size:clamp(14px,1.3vw,16px);color:var(--ink-soft);margin:0 auto;max-width:52ch;line-height:1.6;
 }
-.sketch-page{
-  position:absolute;inset:0;background:#e8dfca;color:#292419;
-  padding:35px 30px;text-align:left;border:1px solid #c8b994;
-  background-image:repeating-linear-gradient(0deg,transparent 0 27px,#b9ad941e 28px);
+.bags-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,34px);
 }
-.sketch-page:after{
-  content:"";position:absolute;top:0;bottom:0;left:12px;
-  border-left:1px solid #a66f6038;
-}
-.sketch-page h3{
-  font:italic 30px "Cormorant Garamond",serif;color:#72532d;
-  margin:18px 0;
-}
-.sketch-page p{font:13px/1.9 Georgia,serif;color:#514938}
-.sketch-page .page-no{position:absolute;bottom:18px;right:25px;font-size:10px}
-.sketch-page.flipped{transform:rotateY(-180deg);transform-origin:left;transition:transform .8s}
-.sketch-controls{display:flex;justify-content:center;align-items:center;gap:22px}
-.sketch-controls button{
-  background:transparent;color:var(--gold);border:1px solid var(--line);
-  padding:10px 17px;font-size:12px;
-}
-.sketch-controls button:hover{background:var(--gold);color:var(--dark)}
-#pageCount{font-size:11px;color:var(--muted);letter-spacing:2px}
-.sketch-caption{font:italic 18px "Cormorant Garamond",serif;color:var(--gold-light);margin-top:20px}
-
-/* PRODUCTS */
-.collection{background:var(--ivory);color:#29251d;max-width:none}
-.collection-inner{max-width:1250px;margin:auto}
-.collection .section-desc{color:#716a5e}
-.bags-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+@media (max-width:740px){.bags-grid{grid-template-columns:1fr}}
 .bag-card{
-  background:#e9e2d5;border:1px solid #d4c8b4;
-  transition:transform .4s,box-shadow .4s;overflow:hidden;
+  position:relative;display:flex;flex-direction:column;
+  background:rgba(250,247,240,.78);
+  border:1px solid rgba(154,106,62,.22);
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 14px 36px rgba(43,39,33,.07);
+  transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease,border-color .32s ease;
+  cursor:pointer;
 }
-.bag-card:hover{transform:translateY(-7px);box-shadow:0 18px 45px #342b1b20}
+.bag-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 24px 48px rgba(43,39,33,.13);
+  border-color:rgba(201,158,72,.58);
+}
 .bag-visual{
-  min-height:360px;display:grid;place-items:center;position:relative;
-  background:radial-gradient(ellipse,#d5c9b2,#e9e2d5 65%);
-}
-.bag-badge{
-  position:absolute;top:20px;left:20px;border:1px solid #a88952;
-  color:#80663a;padding:7px 12px;font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  position:relative;display:grid;place-items:center;
+  padding:46px 24px 36px;
+  background:radial-gradient(circle at 50% 42%,#f9f5eb 0%,#e9e2d2 100%);
+  border-bottom:1px solid rgba(154,106,62,.14);
 }
 .paper-bag{
-  width:190px;height:230px;position:relative;
-  box-shadow:12px 18px 22px #0002;transform:rotate(-2deg);
-  clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);
+  position:relative;width:190px;height:218px;
+  border-radius:3px 3px 6px 6px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 20px 30px -12px rgba(20,16,10,.38),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
 }
+.bag-card:hover .paper-bag{transform:scale(1.03)}
+.paper-bag--black{
+  background:linear-gradient(155deg,#25221e 0%,#141210 55%,#0b0a08 100%);
+}
+.paper-bag--green{
+  background:linear-gradient(155deg,#2c5842 0%,#1e3f2f 55%,#12281d 100%);
+}
+/* twisted handles */
 .paper-bag:before{
-  content:"";position:absolute;top:-34px;left:50px;width:90px;height:65px;
-  border:5px solid currentColor;border-bottom:0;border-radius:50px 50px 0 0;
-  opacity:.8;
+  content:"";position:absolute;top:-34px;left:50%;transform:translateX(-50%);
+  width:76px;height:44px;border:5px solid #1e1b18;border-bottom:0;
+  border-radius:42px 42px 0 0;z-index:-1;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.18);
 }
-.paper-bag--black{background:linear-gradient(110deg,#171717,#34312e 50%,#111);color:#171717}
-.paper-bag--green{background:linear-gradient(110deg,#173b2c,#28533d 55%,#102d20);color:#183a2a}
+.paper-bag--green:before{border-color:#264b38}
+/* subtle vertical fold shadow */
+.paper-bag:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(90deg,rgba(255,255,255,.06) 0%,transparent 16%,transparent 84%,rgba(0,0,0,.22) 100%),
+             linear-gradient(180deg,rgba(255,255,255,.08) 0%,transparent 12%,transparent 92%,rgba(0,0,0,.2) 100%);
+}
+/* printed circular animated logo sticker in center */
 .bag-sticker{
-  width:83px;height:83px;border:2px solid #d2ae66;border-radius:50%;
-  position:absolute;top:75px;left:50%;transform:translateX(-50%);
-  display:grid;place-items:center;color:#d2ae66;
-  background:radial-gradient(circle,#343025,#111);
-  font:22px "Cormorant Garamond",serif;letter-spacing:1px;
+  position:relative;z-index:2;width:96px;height:96px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fdfaf2 0%,#ede4cf 100%);
+  border:2px solid var(--gold);
+  box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 0 0 3px rgba(154,106,62,.18);
+  display:grid;place-items:center;padding:4px;
 }
-.bag-sticker small{font:7px "DM Sans",sans-serif;letter-spacing:2px;display:block}
-.bag-body{padding:25px}
-.bag-name{font:600 28px "Cormorant Garamond",serif}
-.bag-desc{font-size:12px;color:#716a5e;line-height:1.8;margin:10px 0 20px}
-.bag-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.bag-price{font-size:11px;color:#77613b}
+.bag-sticker svg{width:100%;height:100%;display:block}
+.bag-badge{
+  position:absolute;top:14px;right:14px;
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;
+  background:rgba(20,18,16,.86);color:var(--gold-bright);
+  border:1px solid rgba(201,158,72,.45);
+}
+.bag-body{
+  padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1;
+}
+.bag-name{
+  font-family:var(--display);font-size:clamp(24px,2.6vw,30px);margin:0;color:var(--ink);font-weight:400;
+}
+.bag-desc{
+  font-size:14.5px;line-height:1.6;color:var(--ink-soft);margin:0;
+}
+.bag-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--hairline);
+}
+.bag-price{
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--earth);font-weight:500;
+}
 .bag-cta{
-  background:#29251d;color:#e6cf9c;border:1px solid #29251d;
-  padding:12px 18px;font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:10px 18px;border-radius:999px;border:1px solid var(--ink);
+  background:var(--ink);color:var(--paper-soft);
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  cursor:pointer;transition:background .2s,color .2s,border-color .2s;
 }
-.bag-cta:hover{background:transparent;color:#29251d}
-
-/* BRAND STORY */
-.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
-.story-image{
-  min-height:430px;position:relative;
-  background:linear-gradient(#17150f35,#17150f70),
-  url("https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1000&q=85") center/cover;
-  border:1px solid var(--line);
+.bag-card:hover .bag-cta{
+  background:var(--gold-deep);border-color:var(--gold-deep);color:#fff;
 }
-.story-image:after{content:"ROHIXIONX";position:absolute;bottom:20px;left:20px;font:italic 28px "Cormorant Garamond",serif;color:#fff}
-.story-copy h2{font:500 48px/1.1 "Cormorant Garamond",serif;margin:15px 0}
-.story-copy p{font-size:13px;line-height:2;color:#b9b09f;margin-bottom:17px}
-.signature{font:italic 25px "Cormorant Garamond",serif;color:var(--gold);margin-top:25px}
 
-/* CRAFT */
-.craft-section{background:#211e17;border-block:1px solid var(--line)}
-.craft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.craft-card{padding:32px 25px;border:1px solid var(--line);min-height:190px}
-.craft-number{font:italic 35px "Cormorant Garamond",serif;color:var(--gold)}
-.craft-card h3{font:500 24px "Cormorant Garamond",serif;margin:12px 0}
-.craft-card p{font-size:11px;line-height:1.8;color:var(--muted)}
-
-/* FOOTER */
-footer{padding:65px 6% 25px;text-align:center;background:#100f0b}
-.footer-logo{font:500 37px "Cormorant Garamond",serif;letter-spacing:5px;color:var(--gold)}
-.footer-tag{font-size:9px;letter-spacing:4px;color:#9c917b;margin:12px 0 28px}
-.footer-links{display:flex;justify-content:center;gap:25px;flex-wrap:wrap}
-.footer-links a{font-size:10px;color:#c0b7a5;letter-spacing:1px}
-.copyright{border-top:1px solid var(--line);margin-top:35px;padding-top:22px;font-size:9px;color:#766e60;letter-spacing:1px}
-
-/* ORDER MODAL */
+/* ---------------- order modal ---------------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;
+  padding:20px;background:rgba(20,18,16,.58);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.modal-backdrop.open{display:flex}
 .modal{
-  position:fixed;inset:0;z-index:100;background:#000b;
-  display:none;align-items:center;justify-content:center;padding:18px;
-}
-.modal.open{display:flex}
-.modal-box{
-  width:min(550px,100%);max-height:90vh;overflow:auto;
-  background:#f1ebdf;color:#29251d;padding:30px;
-  border:1px solid #c6a15b;position:relative;
+  width:min(520px,100%);max-height:92vh;overflow-y:auto;
+  background:var(--paper-soft);color:var(--ink);
+  border:1px solid rgba(154,106,62,.35);border-radius:20px;
+  padding:26px 26px 28px;
+  box-shadow:0 28px 64px rgba(10,8,6,.36);
+  position:relative;
 }
 .modal-close{
-  position:absolute;right:18px;top:12px;background:none;border:0;
-  font-size:28px;color:#675537;
+  position:absolute;top:16px;right:16px;width:34px;height:34px;
+  border-radius:50%;border:1px solid var(--hairline);background:transparent;
+  color:var(--ink);font-size:20px;line-height:1;cursor:pointer;
 }
-.modal-box h2{font:500 34px "Cormorant Garamond",serif}
-.modal-sub{font-size:10px;color:#887b66;letter-spacing:1px;margin:5px 0 22px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:10px;letter-spacing:1px;margin-bottom:6px}
-.field input,.field textarea,.field select{
-  width:100%;padding:12px;border:1px solid #c9bda8;background:#fffdf8;
-  color:#29251d;outline:none;border-radius:0;
-}
-.field textarea{min-height:75px;resize:vertical}
+.modal-close:hover{background:rgba(43,39,33,.06)}
+.modal-head{display:flex;align-items:center;gap:14px;margin-bottom:18px;padding-right:34px}
+.modal-head .rx-emblem{width:46px;height:46px}
+.modal-title{font-family:var(--display);font-size:28px;margin:0;line-height:1.1}
+.modal-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--earth);margin:4px 0 0}
+.order-form{display:grid;gap:13px}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-error{font-size:11px;color:#a12b21;margin:10px 0}
+@media (max-width:480px){.field-row{grid-template-columns:1fr}}
+.field label{
+  display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:6px;
+}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 13px;border-radius:10px;
+  border:1px solid rgba(43,39,33,.2);background:#fffdf8;color:var(--ink);
+  font-family:var(--font);font-size:15px;outline:none;transition:border-color .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--earth)}
+.field textarea{resize:vertical;min-height:70px}
+.form-error{color:#a12c22;font-size:13px;margin:2px 0 0;min-height:18px}
 .wa-submit{
-  width:100%;padding:15px;background:#1d5036;color:white;border:0;
-  font-size:10px;letter-spacing:2px;margin-top:8px;
+  width:100%;padding:14px 20px;border:0;border-radius:999px;
+  background:#1f6f46;color:#fff;
+  font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+  cursor:pointer;transition:transform .18s,background .2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
 }
-.wa-submit:hover{background:#153b28}
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
-.reveal.visible{opacity:1;transform:none}
+.wa-submit:hover{background:#185737;transform:translateY(-1px)}
 
-@media(max-width:760px){
-  .nav-links{
-    display:none;position:absolute;top:75px;left:0;right:0;
-    padding:25px;background:#17150f;flex-direction:column;
-    border-bottom:1px solid var(--line);
-  }
-  .nav-links.show{display:flex}
-  .menu-btn{display:block}
-  .hero{min-height:610px}
-  .bags-grid,.story-grid{grid-template-columns:1fr}
-  .story-grid{gap:25px}
-  .story-image{min-height:300px}
-  .craft-grid{grid-template-columns:1fr}
-  .bag-visual{min-height:310px}
-  .bag-meta{align-items:flex-start;flex-direction:column}
+/* ---------------- about & plates ---------------- */
+.about{
+  position:relative;max-width:1080px;margin:0 auto;
+  padding:0 clamp(20px,5vw,48px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,60px);align-items:start;
 }
-@media(max-width:420px){
-  .brand-name{font-size:19px;letter-spacing:2px}
-  .brand-tag{font-size:7px}
-  .field-row{grid-template-columns:1fr}
-  .modal-box{padding:25px 19px}
+.bio{font-size:clamp(17px,1.7vw,20px);line-height:1.74;letter-spacing:.005em;margin:0;font-weight:300;max-width:56ch}
+.bio-link{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(43,39,33,.28);text-underline-offset:4px;transition:text-decoration-color .2s}
+.bio-link:hover{text-decoration-color:var(--ink)}
+.bloom{width:clamp(150px,17vw,260px);opacity:.9;user-select:none;align-self:center}
+@media (max-width:760px){
+  .about{grid-template-columns:1fr}
+  .bloom{width:170px;justify-self:center}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+
+.plates{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.plate-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--hairline)}
+.plate{
+  display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:18px;align-items:baseline;
+  width:100%;padding:15px 4px;border:0;border-bottom:1px solid var(--hairline);
+  background:transparent;text-align:left;cursor:pointer;color:inherit;
+  transition:background-color .22s ease,padding-left .22s ease;
 }
+.plate:hover,.plate[aria-current="true"]{background:rgba(255,252,244,.5);padding-left:12px}
+.plate .n{font-size:12px;color:var(--ink-faint);letter-spacing:var(--track-nav)}
+.plate .t{font-family:var(--display);font-size:clamp(19px,2.1vw,26px)}
+.plate .p{font-size:12.5px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.plate[aria-current="true"] .p{color:var(--earth)}
+
+.foot{font-size:11.5px;letter-spacing:var(--track-caps);text-transform:uppercase;color:var(--ink-faint);text-align:center;padding-bottom:44px}
 </style>
 </head>
-
 <body>
-<div class="topline"></div>
 
-<header>
-  <nav class="nav">
-    <a href="#home" class="brand">
-      <span class="brand-mark">RX</span>
-      <span>
-        <span class="brand-name">ROHIXIONX</span><br>
-        <span class="brand-tag">DREAM • SHOP • REPEAT</span>
+<!-- Reusable Custom Royal Gold Stag + Crown + RX Monogram SVG Emblem -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="rxGoldMain" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#f7de9b"/>
+      <stop offset="32%" stop-color="#d4a24c"/>
+      <stop offset="68%" stop-color="#9a6a3e"/>
+      <stop offset="100%" stop-color="#5e3d18"/>
+    </linearGradient>
+    <linearGradient id="rxGoldHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5d2b"/>
+      <stop offset="50%" stop-color="#fbe6a9"/>
+      <stop offset="100%" stop-color="#6e481e"/>
+    </linearGradient>
+    <symbol id="rx-stag-crest" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="none" stroke="url(#rxGoldMain)" stroke-width="2" opacity=".48"/>
+      <!-- Open circular arc frame -->
+      <path d="M 38 66 A 76 76 0 0 0 38 140" fill="none" stroke="url(#rxGoldMain)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 162 66 A 76 76 0 0 1 162 140" fill="none" stroke="url(#rxGoldMain)" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Four-point stars left & right -->
+      <path d="M 24 103 L 28 94 L 32 103 L 41 103 L 32 107 L 28 116 L 24 107 L 15 103 Z" fill="url(#rxGoldMain)"/>
+      <path d="M 168 103 L 172 94 L 176 103 L 185 103 L 176 107 L 172 116 L 168 107 L 159 103 Z" fill="url(#rxGoldMain)"/>
+      <!-- Royal Crown -->
+      <path d="M 80 42 L 84 26 L 93 34 L 100 18 L 107 34 L 116 26 L 120 42 Z" fill="url(#rxGoldMain)" stroke="#5e3d18" stroke-width="1"/>
+      <rect x="80" y="42" width="40" height="4.5" rx="2" fill="url(#rxGoldHighlight)"/>
+      <circle cx="84" cy="24" r="2.2" fill="#f7de9b"/>
+      <circle cx="100" cy="16" r="2.8" fill="#f7de9b"/>
+      <circle cx="116" cy="24" r="2.2" fill="#f7de9b"/>
+      <!-- Symmetrical Stag Antlers -->
+      <path d="M 94 56 C 72 52, 54 44, 46 28 C 52 38, 60 40, 66 36 C 58 28, 56 20, 60 12 C 62 24, 68 32, 78 38" fill="none" stroke="url(#rxGoldMain)" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M 106 56 C 128 52, 146 44, 154 28 C 148 38, 140 40, 134 36 C 142 28, 144 20, 140 12 C 138 24, 132 32, 122 38" fill="none" stroke="url(#rxGoldMain)" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- Noble Stag Head Profile -->
+      <path d="M 95 55 L 116 58 L 129 71 L 124 77 L 112 76 C 110 86, 114 97, 108 112 L 94 114 C 92 98, 86 88, 87 72 L 77 65 Z" fill="url(#rxGoldMain)"/>
+      <path d="M 97 76 C 106 84, 108 94, 103 108" fill="none" stroke="#fbe6a9" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+      <ellipse cx="114" cy="66" rx="2.2" ry="1.4" fill="#2b2721"/>
+      <!-- Bold Serif RX Monogram -->
+      <g fill="url(#rxGoldMain)">
+        <path d="M 48 84 L 78 84 C 93 84, 100 92, 100 103 C 100 113, 94 120, 84 122 L 106 154 L 88 154 L 70 124 L 63 124 L 63 154 L 48 154 Z M 63 95 L 63 113 L 76 113 C 82 113, 86 109, 86 104 C 86 98, 82 95, 76 95 Z"/>
+        <path d="M 106 96 L 121 96 L 132 114 L 143 96 L 156 96 L 139 124 L 158 154 L 143 154 L 131 134 L 118 154 L 105 154 L 123 124 Z"/>
+      </g>
+      <!-- Dynamic Gold Ribbon Flourish crossing RX -->
+      <path d="M 42 136 C 68 108, 106 114, 158 158 C 118 128, 76 122, 42 136 Z" fill="url(#rxGoldHighlight)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wash" aria-hidden="true"></div>
+<main class="page home">
+
+  <header class="top">
+    <a class="brand-lockup" href="#sketchbook">
+      <span class="rx-emblem rx-shimmer" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><use href="#rx-stag-crest"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="name">ROHIXIONX</span>
+        <span class="brand-tagline">DREAM • SHOP • REPEAT</span>
       </span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
-    <div class="nav-links" id="navLinks">
-      <a href="#collection">Paper Bags</a>
-      <a href="#journal">Journal</a>
+    <nav>
+      <a href="#packaging-film">Film</a>
+      <a href="#rohixionx-bags">Paper Bags</a>
+      <a href="#plates">Journal</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-    </div>
-  </nav>
-</header>
+      <div class="top-socials">
+        <a href="#rohixionx-bags" class="icon-btn" aria-label="Order Bags" title="Order Paper Bags">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        </a>
+        <a href="#about" class="icon-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#contact" class="icon-btn" aria-label="Contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.4" y="4.6" width="19.2" height="14.8" rx="2.4"/><path d="m3.2 6.4 8.8 6.6 8.8-6.6"/></svg>
+        </a>
+      </div>
+    </nav>
+  </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <p class="eyebrow">A House of Thoughtful Design</p>
-    <h1>ROHIXIONX</h1>
-    <p class="hero-sub">Elegance in Every Detail.</p>
+  <!-- ORIGINAL INTERACTIVE 9-PLATE SKETCHBOOK HERO -->
+  <section id="sketchbook" class="hero">
+    <img crossorigin="anonymous" class="botany l" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/botany-left.png" alt="" aria-hidden="true">
+    <img crossorigin="anonymous" class="botany r" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/botany-right.png" alt="" aria-hidden="true">
+
     <p class="hero-kicker">Founded by Rohit • Craft, Design &amp; Paper Goods</p>
-    <div class="hero-ornament"></div>
-    <div class="hero-actions">
-      <a href="#collection" class="btn">Explore Collection</a>
-      <a href="#about" class="btn btn-outline">Discover Our Story</a>
+
+    <div class="sb-wrap" id="sbWrap">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="sb-mblur-1"><feGaussianBlur stdDeviation="5 0"/></filter>
+        <filter id="sb-mblur-2"><feGaussianBlur stdDeviation="14 0"/></filter>
+      </svg>
+      <div class="sb-stage" id="sbStage">
+        <button class="sb-arrow left" id="sbLeft" aria-label="previous page">
+          <svg viewBox="0 0 14 44" width="14" height="44" fill="none" aria-hidden="true"><polyline points="11,3 3,22 11,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="sb-3d" id="sb3d">
+          <div class="sb-tilt" id="sbTilt">
+            <div class="sb-cast ambient" aria-hidden="true"></div>
+            <div class="sb-cast contact" aria-hidden="true"></div>
+            <div class="sb-cast hair" aria-hidden="true"></div>
+            <div class="sb-book" id="sbBook"></div>
+          </div>
+          <div class="zoomwrap" id="zoomWrap" aria-hidden="true"><div class="zoominner" id="zoomInner"></div></div>
+          <div class="loupe" id="loupe"><span class="grip"></span><span class="ring"><span class="lens" id="loupeLens"><span class="mag" id="loupeMag"></span></span></span></div>
+        </div>
+        <button class="sb-arrow right" id="sbRight" aria-label="next page">
+          <svg viewBox="0 0 14 44" width="14" height="44" fill="none" aria-hidden="true"><polyline points="3,3 11,22 3,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="sb-captions" id="sbCaptions"></div>
+      <div class="sb-tools" role="group" aria-label="view controls">
+        <button class="tool" id="zOut" aria-label="zoom out"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8"/></svg></button>
+        <span class="zoom-read" id="zRead">100%</span>
+        <button class="tool" id="zIn" aria-label="zoom in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8M8.6 6.2v4.8"/></svg></button>
+        <span class="tool-sep" aria-hidden="true"></span>
+        <button class="tool" id="loupeBtn" aria-label="magnifier" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.8" cy="8.8" r="5.8"/><path d="M13 13l4.4 4.4"/><path d="M6.4 7.2a3.2 3.2 0 0 1 2.4-1.4" opacity=".55"/></svg></button>
+      </div>
+      <p class="sb-hint" id="sbHint">Drag the page to turn · Drag the glass across it</p>
     </div>
-  </div>
-</section>
 
-<section class="section sketch-section" id="journal">
-  <div class="section-head reveal">
-    <span class="overline">The Visual Journal</span>
-    <h2 class="section-title">A Story in Every Page</h2>
-    <p class="section-desc">An evolving collection of ideas, inspiration and thoughtful design.</p>
-    <div class="gold-line"></div>
-  </div>
+    <button class="hero-down" id="heroDown" aria-label="scroll to packaging film">
+      <svg viewBox="0 0 44 22" width="34" height="17" fill="none" aria-hidden="true">
+        <polyline points="3,3 22,11 41,3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="3,11 22,19 41,11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </section>
 
-  <div class="sketch-wrap reveal">
-    <div class="sketch-stage">
-      <div class="sketch-book" id="sketchBook">
-        <div class="sketch-page" id="sketchPage">
-          <span class="overline">ROHIXIONX • JOURNAL</span>
-          <h3 id="pageTitle">The Art of Details</h3>
-          <p id="pageText">Luxury is not always loud. Sometimes, it lives in the smallest details — a thoughtful fold, a beautiful finish and a design made with intention.</p>
-          <span class="page-no" id="pageNo">01</span>
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- NEW CINEMATIC ANIMATED PAPER BAG PACKAGING VIDEO SECTION -->
+  <section id="packaging-film" class="film-section">
+    <div class="film-head">
+      <p class="section-label" style="margin-bottom:10px">Cinematic Film</p>
+      <h2 class="film-title">The Art of Packaging</h2>
+      <p class="film-sub">A four-act study in tactile luxury — from heavyweight matte chart paper and precision folds to the descent of the royal RX seal.</p>
+    </div>
+
+    <div class="film-frame" id="filmFrame">
+      <canvas class="film-canvas" id="packagingCanvas" aria-label="ROHIXIONX Paper Bag Packaging Cinematic Animation"></canvas>
+      <div class="film-grain" aria-hidden="true"></div>
+      <div class="film-caption-bar">
+        <div>
+          <span class="film-act-tag" id="filmActTag">Act I — The Paper</span>
+          <p class="film-act-caption" id="filmActCaption">Heavyweight matte chart paper warmed by gilded light.</p>
         </div>
       </div>
+      <div class="film-progress-track" aria-hidden="true">
+        <div class="film-progress-fill" id="filmProgress"></div>
+      </div>
     </div>
-    <div class="sketch-controls">
-      <button id="prevPage">← Previous</button>
-      <span id="pageCount">01 / 04</span>
-      <button id="nextPage">Next →</button>
-    </div>
-    <p class="sketch-caption" id="pageCaption">Thoughtfully made. Beautifully presented.</p>
-  </div>
-</section>
 
-<section class="section collection" id="collection">
-  <div class="collection-inner">
-    <div class="section-head reveal">
-      <span class="overline">The Signature Collection</span>
-      <h2 class="section-title">ROHIXIONX PAPER BAGS</h2>
-      <p class="section-desc">Handcrafted Medium Size chart paper bags finished with our signature printed circular RX emblem sticker at the center.</p>
-      <div class="gold-line"></div>
+    <div class="film-controls">
+      <div class="film-btn-group">
+        <button type="button" class="film-btn" id="filmToggleBtn" aria-label="Pause film">
+          <svg id="filmToggleIcon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/></svg>
+          <span id="filmToggleLabel">Pause</span>
+        </button>
+        <button type="button" class="film-btn" id="filmReplayBtn" aria-label="Replay film">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5a5 5 0 1 1 1.4 3.5"/><polyline points="3 4 3 7.5 6.5 7.5"/></svg>
+          <span>Replay</span>
+        </button>
+      </div>
+
+      <div class="film-chapters" role="tablist" aria-label="Film chapters">
+        <button type="button" class="chapter-pill is-active" data-act="0">I · The Paper</button>
+        <button type="button" class="chapter-pill" data-act="1">II · The Fold</button>
+        <button type="button" class="chapter-pill" data-act="2">III · The Royal Seal</button>
+        <button type="button" class="chapter-pill" data-act="3">IV · The Experience</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- ROHIXIONX PAPER BAGS SHOWCASE SECTION -->
+  <section id="rohixionx-bags" class="bags-section">
+    <div class="bags-head">
+      <p class="section-label" style="margin-bottom:10px">Collection</p>
+      <h2 class="bags-title">ROHIXIONX PAPER BAGS</h2>
+      <p class="bags-sub">Handcrafted Medium Size chart paper bags finished with our signature printed circular RX emblem sticker at the center.</p>
     </div>
 
     <div class="bags-grid">
-      <article class="bag-card reveal" data-colour="Black">
+      <!-- Black Chart Paper Bag -->
+      <article class="bag-card" data-colour="Black" tabindex="0" role="button" aria-label="Order Black Chart Paper Bag">
         <div class="bag-visual">
           <span class="bag-badge">Medium Size</span>
           <div class="paper-bag paper-bag--black">
-            <div class="bag-sticker">RX<small>ROHIXIONX</small></div>
+            <div class="bag-sticker rx-shimmer" aria-hidden="true">
+              <svg viewBox="0 0 200 200"><use href="#rx-stag-crest"/></svg>
+            </div>
           </div>
         </div>
         <div class="bag-body">
           <h3 class="bag-name">Black Chart Paper Bag</h3>
           <p class="bag-desc">Rich matte-black Medium chart paper bag with reinforced handles and a centered circular gold-rimmed ROHIXIONX printed label.</p>
           <div class="bag-meta">
-            <span class="bag-price">Price: Contact for details</span>
-            <button class="bag-cta" type="button">Order Now</button>
+            <span class="bag-price">Price: TBD (Editable)</span>
+            <button type="button" class="bag-cta">Order Now</button>
           </div>
         </div>
       </article>
 
-      <article class="bag-card reveal" data-colour="Green">
+      <!-- Green Chart Paper Bag -->
+      <article class="bag-card" data-colour="Green" tabindex="0" role="button" aria-label="Order Green Chart Paper Bag">
         <div class="bag-visual">
           <span class="bag-badge">Medium Size</span>
           <div class="paper-bag paper-bag--green">
-            <div class="bag-sticker">RX<small>ROHIXIONX</small></div>
+            <div class="bag-sticker rx-shimmer" aria-hidden="true">
+              <svg viewBox="0 0 200 200"><use href="#rx-stag-crest"/></svg>
+            </div>
           </div>
         </div>
         <div class="bag-body">
           <h3 class="bag-name">Green Chart Paper Bag</h3>
           <p class="bag-desc">Deep forest-green Medium chart paper bag featuring sturdy twisted handles and our centered circular gold-rimmed ROHIXIONX sticker.</p>
           <div class="bag-meta">
-            <span class="bag-price">Price: Contact for details</span>
-            <button class="bag-cta" type="button">Order Now</button>
+            <span class="bag-price">Price: TBD (Editable)</span>
+            <button type="button" class="bag-cta">Order Now</button>
           </div>
         </div>
       </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="about">
-  <div class="story-grid">
-    <div class="story-image reveal"></div>
-    <div class="story-copy reveal">
-      <span class="overline">Our Philosophy</span>
-      <h2>More Than Packaging.<br>A Thoughtful Experience.</h2>
-      <p><strong>ROHIXIONX</strong> is founded by <strong>Rohit</strong> — built around the philosophy <em>“DREAM • SHOP • REPEAT.”</em></p>
-      <p>Combining thoughtful design, digital craft, and tactile paper goods, ROHIXIONX brings elegance to everyday packaging.</p>
-      <p>From our curated visual journal to our signature Medium Black and Green Chart Paper Bags finished with the royal RX emblem, every detail is crafted to feel personal, lasting, and unmistakably yours.</p>
-      <div class="signature">— Rohit, Founder</div>
+  <div class="rule" aria-hidden="true"></div>
+
+  <!-- ABOUT SECTION (ROHIT & ROHIXIONX) -->
+  <section id="about" class="about">
+    <div>
+      <p class="section-label">About</p>
+      <p class="bio"><strong>ROHIXIONX</strong> is founded by <strong>Rohit</strong> — built around the philosophy <em>“DREAM • SHOP • REPEAT.”</em> Combining thoughtful design, digital craft, and tactile paper goods, ROHIXIONX brings elegance to everyday packaging. From our curated visual sketchbook to our signature Medium Black and Green Chart Paper Bags finished with the royal RX emblem, every detail is crafted to feel personal, lasting, and unmistakably yours.</p>
     </div>
-  </div>
-</section>
+    <img crossorigin="anonymous" class="bloom" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/bloom.png" alt="" aria-hidden="true">
+  </section>
 
-<section class="section craft-section">
-  <div class="section-head reveal">
-    <span class="overline">The ROHIXIONX Standard</span>
-    <h2 class="section-title">The Art of Craftsmanship</h2>
-    <p class="section-desc">A thoughtful approach to design, presentation and the details that make a difference.</p>
-  </div>
-  <div class="craft-grid">
-    <article class="craft-card reveal">
-      <span class="craft-number">01</span>
-      <h3>Thoughtful Design</h3>
-      <p>Every visual element is considered to create a refined and memorable brand identity.</p>
-    </article>
-    <article class="craft-card reveal">
-      <span class="craft-number">02</span>
-      <h3>Careful Craft</h3>
-      <p>We value the details, materials and finishing that bring an everyday object to life.</p>
-    </article>
-    <article class="craft-card reveal">
-      <span class="craft-number">03</span>
-      <h3>Signature Identity</h3>
-      <p>The RX emblem represents our commitment to a distinctive and consistent presentation.</p>
-    </article>
-  </div>
-</section>
+  <div class="rule short" aria-hidden="true"></div>
+
+  <!-- 9-PLATE EDITORIAL INDEX -->
+  <section id="plates" class="plates">
+    <p class="section-label">Plates</p>
+    <ol class="plate-list" id="plateList"></ol>
+  </section>
+
+  <div class="rule short" aria-hidden="true"></div>
+  <p class="foot" id="contact">ROHIXIONX • Founded by Rohit • <a href="#rohixionx-bags" class="bio-link">Order Paper Bags</a></p>
 </main>
 
-<footer id="contact">
-  <div class="footer-logo">ROHIXIONX</div>
-  <div class="footer-tag">DREAM • SHOP • REPEAT</div>
-  <div class="footer-links">
-    <a href="#home">Home</a>
-    <a href="#collection">Paper Bags</a>
-    <a href="#journal">Journal</a>
-    <a href="#about">About</a>
-    <a href="mailto:hello@rohixionx.com">Email</a>
-  </div>
-  <div class="copyright">ROHIXIONX • FOUNDED BY ROHIT • © <span id="year"></span> ALL RIGHTS RESERVED</div>
-</footer>
+<!-- PRIVATE ORDER MODAL (WHATSAPP INTEGRATION) -->
+<div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close order form">&times;</button>
+    <div class="modal-head">
+      <span class="rx-emblem rx-shimmer" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><use href="#rx-stag-crest"/></svg>
+      </span>
+      <div>
+        <h3 class="modal-title" id="modalTitle">Order Paper Bag</h3>
+        <p class="modal-sub">ROHIXIONX • Medium Chart Paper Bag</p>
+      </div>
+    </div>
 
-<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
-  <div class="modal-box">
-    <button class="modal-close" id="closeModal" aria-label="Close">×</button>
-    <h2 id="orderTitle">Order Paper Bag</h2>
-    <p class="modal-sub">ROHIXIONX • MEDIUM CHART PAPER BAG</p>
     <form class="order-form" id="orderForm" novalidate>
       <div class="field-row">
         <div class="field">
@@ -483,6 +955,7 @@ footer{padding:65px 6% 25px;text-align:center;background:#100f0b}
           <input type="tel" id="custMobile" required placeholder="10-digit mobile number">
         </div>
       </div>
+
       <div class="field-row">
         <div class="field">
           <label for="bagColour">Bag Colour *</label>
@@ -496,160 +969,842 @@ footer{padding:65px 6% 25px;text-align:center;background:#100f0b}
           <input type="text" id="bagSize" value="Medium" readonly>
         </div>
       </div>
+
       <div class="field">
         <label for="bagQty">Quantity *</label>
         <input type="number" id="bagQty" min="1" value="1" required>
       </div>
+
       <div class="field">
         <label for="custAddress">Delivery Address *</label>
         <textarea id="custAddress" required placeholder="House no., street, landmark, city, PIN code"></textarea>
       </div>
+
       <div class="field">
         <label for="orderNotes">Additional Notes (Optional)</label>
-        <textarea id="orderNotes" placeholder="Any special request"></textarea>
+        <textarea id="orderNotes" placeholder="Any special request or preferred delivery time"></textarea>
       </div>
+
       <p class="form-error" id="formError" role="alert"></p>
-      <button type="submit" class="wa-submit">PLACE ORDER ON WHATSAPP</button>
+
+      <button type="submit" class="wa-submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.82 14.2c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.31.38-.44.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/></svg>
+        PLACE ORDER ON WHATSAPP
+      </button>
     </form>
   </div>
 </div>
 
 <script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("show");
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => navLinks.classList.remove("show"));
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* Journal page controls */
-const pages = [
-  {
-    title:"The Art of Details",
-    text:"Luxury is not always loud. Sometimes, it lives in the smallest details — a thoughtful fold, a beautiful finish and a design made with intention.",
-    caption:"Thoughtfully made. Beautifully presented."
-  },
-  {
-    title:"A Signature Identity",
-    text:"A distinctive identity is built through consistency. The RX emblem brings together our vision, character and creative spirit.",
-    caption:"A mark that tells our story."
-  },
-  {
-    title:"The Beauty of Paper",
-    text:"Simple materials can become something special when imagination meets careful craftsmanship and purposeful design.",
-    caption:"Everyday materials. Exceptional possibilities."
-  },
-  {
-    title:"Dream. Shop. Repeat.",
-    text:"A philosophy that celebrates ideas, creativity and the joy of discovering something thoughtfully designed.",
-    caption:"Welcome to the world of ROHIXIONX."
-  }
+/* =========================================================================
+   1. ORIGINAL 9-PLATE INTERACTIVE SKETCHBOOK HERO
+   ========================================================================= */
+const Q=new URLSearchParams(location.search);
+const SUPABASE_BASE='https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/339abd2c649a11f725af9114/';
+const PAGES=[
+  {file:'marina-bay-sands.png',   title:'Marina Bay Sands',          place:'Bayfront'},
+  {file:'gardens-by-the-bay.png', title:'Gardens by the Bay',        place:'Supertree Grove'},
+  {file:'merlion.png',            title:'The Merlion',               place:'Merlion Park'},
+  {file:'buddha-tooth.png',       title:'Buddha Tooth Relic Temple', place:'Chinatown'},
+  {file:'joo-chiat.png',          title:'Joo Chiat Shophouses',      place:'Katong'},
+  {file:'lau-pa-sat.png',         title:'Lau Pa Sat',                place:'Raffles Quay'},
+  {file:'marina-bay-skyline.png', title:'Marina Bay Skyline',        place:'The Bay'},
+  {file:'singapore-river.png',    title:'Singapore River',           place:'Boat Quay'},
+  {file:'botanic-gardens.png',    title:'Botanic Gardens',           place:'Tanglin'}
 ];
-let pageIndex = 0;
+PAGES.forEach(p=>p.url=SUPABASE_BASE+p.file);
+const M=PAGES.length, LAND=6;
 
-function updatePage(){
-  const p = pages[pageIndex];
-  document.getElementById("pageTitle").textContent = p.title;
-  document.getElementById("pageText").textContent = p.text;
-  document.getElementById("pageCaption").textContent = p.caption;
-  document.getElementById("pageNo").textContent = String(pageIndex+1).padStart(2,"0");
-  document.getElementById("pageCount").textContent =
-    String(pageIndex+1).padStart(2,"0")+" / "+String(pages.length).padStart(2,"0");
-  const book = document.getElementById("sketchBook");
-  book.style.transform = pageIndex % 2 ? "rotateY(-5deg) rotateZ(1deg)" : "rotateY(5deg) rotateZ(-1deg)";
+const wrap=document.getElementById('sbWrap');
+const stage=document.getElementById('sbStage');
+const sb3d=document.getElementById('sb3d');
+const book=document.getElementById('sbBook');
+const capBox=document.getElementById('sbCaptions');
+const hint=document.getElementById('sbHint');
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const N=18, SPAN=0.449, BETA=0.60;
+let idx=0, turn=null, strips=[];
+
+function el(t,c){const e=document.createElement(t);if(c)e.className=c;return e}
+function imgEl(i,side){
+  const im=new __threeuiStorageImage();im.className='sb-half-img '+side;
+  im.draggable=false;im.alt='';im.src=PAGES[i].url;return im;
 }
-document.getElementById("nextPage").addEventListener("click",()=>{
-  pageIndex = (pageIndex+1)%pages.length;
-  updatePage();
-});
-document.getElementById("prevPage").addEventListener("click",()=>{
-  pageIndex = (pageIndex-1+pages.length)%pages.length;
-  updatePage();
-});
-
-/* Order modal */
-const modal = document.getElementById("orderModal");
-const colourSelect = document.getElementById("bagColour");
-
-function openOrder(colour){
-  colourSelect.value = colour || "Black";
-  modal.classList.add("open");
-  document.body.style.overflow="hidden";
+function halfEl(pos,i){
+  const d=el('div','sb-half '+pos);
+  d.appendChild(imgEl(i,pos));
+  d.appendChild(el('div','gutter-shade '+pos));
+  return d;
 }
-function closeOrder(){
-  modal.classList.remove("open");
-  document.body.style.overflow="";
+function buildCurl(dir,from,to){
+  strips=[];
+  const c=el('div','curl '+dir);
+  c.style.setProperty('--n',N);
+  c.style.setProperty('--span',SPAN);
+  let host=c;
+  for(let i=0;i<N;i++){
+    const s=el('div','strip');
+    s.style.setProperty('--i',i);
+    const gut='calc(var(--bw) * 0.5)';
+    const sw='calc(var(--bw) * '+SPAN+' / '+N+')';
+    const A='calc(-1 * ('+gut+' + '+i+' * '+sw+'))';
+    const B='calc('+(i+1)+' * '+sw+' - '+gut+')';
+    const f=el('div','face front'), b=el('div','face back');
+    const dress=(e,url,px)=>{e.style.backgroundImage='url('+url+')';e.style.backgroundPositionX=px};
+    dress(f,PAGES[from].url, dir==='next'?A:B);
+    dress(b,PAGES[to].url,   dir==='next'?B:A);
+    f.appendChild(el('div','sh'));f.appendChild(el('div','gl'));
+    b.appendChild(el('div','sh'));b.appendChild(el('div','gl'));
+    s.appendChild(f);s.appendChild(b);
+    if(i===N-1)s.classList.add('edge');
+    host.appendChild(s);host=s;
+    strips.push(s);
+  }
+  return c;
 }
-document.querySelectorAll(".bag-card").forEach(card=>{
-  card.querySelector(".bag-cta").addEventListener("click",()=>openOrder(card.dataset.colour));
-});
-document.getElementById("closeModal").addEventListener("click",closeOrder);
-modal.addEventListener("click",e=>{if(e.target===modal)closeOrder()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOrder()});
-
-/* WhatsApp order */
-document.getElementById("orderForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const name=document.getElementById("custName").value.trim();
-  const mobile=document.getElementById("custMobile").value.trim();
-  const colour=colourSelect.value;
-  const qty=document.getElementById("bagQty").value;
-  const address=document.getElementById("custAddress").value.trim();
-  const notes=document.getElementById("orderNotes").value.trim();
-  const error=document.getElementById("formError");
-
-  if(!name || !mobile || !qty || !address){
-    error.textContent="Please complete all required fields.";
-    return;
+function applyTurn(t){
+  const th=Math.PI*t, beta=BETA*Math.sin(Math.PI*t), D=180/Math.PI;
+  const tt=th+beta, td=2*beta/N;
+  sb3d.style.setProperty('--tt',(tt*D).toFixed(2)+'deg');
+  sb3d.style.setProperty('--td',(td*D).toFixed(3)+'deg');
+  sb3d.style.setProperty('--shade',Math.sin(Math.PI*t).toFixed(3));
+  fadeCaption(t);
+  for(let i=0;i<strips.length;i++){
+    const l1=Math.abs(Math.cos(tt-i*td)), l2=Math.abs(Math.cos(tt-(i+1)*td));
+    const st=strips[i].style;
+    st.setProperty('--lit',l1.toFixed(3));
+    st.setProperty('--a1',((1-l1)*.62).toFixed(3));
+    st.setProperty('--a2',((1-l2)*.62).toFixed(3));
   }
-  if(!/^[0-9]{10}$/.test(mobile)){
-    error.textContent="Please enter a valid 10-digit mobile number.";
-    return;
+}
+function paint(){
+  book.textContent='';
+  if(!turn){
+    const f=el('div','sb-full');
+    const im=new __threeuiStorageImage();im.src=PAGES[idx].url;im.alt=PAGES[idx].title;im.draggable=false;
+    f.appendChild(im);book.appendChild(f);
+    sb3d.style.setProperty('--shade','0');
+  }else{
+    const next=turn.dir==='next';
+    book.appendChild(halfEl('left', next?turn.from:turn.to));
+    book.appendChild(halfEl('right',next?turn.to:turn.from));
+    book.appendChild(buildCurl(turn.dir,turn.from,turn.to));
+    applyTurn(turn.t);
   }
-  if(Number(qty)<1){
-    error.textContent="Quantity must be at least 1.";
-    return;
+  const a=el('button','sb-zone sb-prev'),b=el('button','sb-zone sb-next');
+  a.setAttribute('aria-label','previous page');b.setAttribute('aria-label','next page');
+  book.appendChild(a);book.appendChild(b);
+  layout();caption();marks();
+  if(typeof syncZoomLayer==='function')syncZoomLayer();
+  if(typeof placeLoupe==='function')placeLoupe();
+}
+let capOut=null,capIn=null;
+function caption(){
+  capBox.textContent='';capOut=capIn=null;
+  if(turn){
+    capOut=el('p','sb-caption live');capOut.textContent=PAGES[turn.from].title;capBox.appendChild(capOut);
+    capIn=el('p','sb-caption live');capIn.textContent=PAGES[turn.to].title;capBox.appendChild(capIn);
+    fadeCaption(turn.t);
+  }else{
+    const p=el('p','sb-caption');p.textContent=PAGES[idx].title;capBox.appendChild(p);
   }
-  error.textContent="";
+}
+function fadeCaption(t){
+  if(!capOut||!capIn)return;
+  capOut.style.opacity=(1-Math.max(0,Math.min(1,(t-0.10)/0.28))).toFixed(3);
+  capIn.style.opacity=(Math.max(0,Math.min(1,(t-0.56)/0.30))).toFixed(3);
+}
+function layout(){sb3d.style.setProperty('--bw',book.clientWidth+'px')}
+addEventListener('resize',layout);
 
-  const message =
-`ROHIXIONX PAPER BAG ORDER
-
-Customer: ${name}
-Mobile: ${mobile}
-Bag Colour: ${colour}
-Bag Size: Medium
-Quantity: ${qty}
-Delivery Address: ${address}
-Additional Notes: ${notes || "None"}
-
-Please confirm availability and pricing.`;
-
-  /* Replace this with your WhatsApp business number, including country code */
-  const whatsappNumber="91XXXXXXXXXX";
-  if(whatsappNumber.includes("X")){
-    error.textContent="Please add your WhatsApp number in the website JavaScript first.";
-    return;
-  }
-  window.open("https://wa.me/"+whatsappNumber+"?text="+encodeURIComponent(message),"_blank");
-});
-
-/* Scroll reveal */
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
+let spring=null, raf=null, last=0;
+function animateTo(target,onDone,stiff,damp){spring={kind:'spring',v:0,target,done:onDone,k:stiff||150,c:damp||22};kick()}
+function tweenTo(target,dur,onDone){spring={kind:'tween',from:turn?turn.t:0,target,dur,e:0,done:onDone};kick()}
+function tick(now){
+  raf=null;
+  const dt=Math.min(0.032,(now-last)/1000||0.016);last=now;
+  if(spring&&turn){
+    const s=spring;
+    if(s.kind==='tween'){
+      s.e+=dt;const k=Math.min(1,s.e/s.dur);
+      turn.t=s.from+(s.target-s.from)*k;applyTurn(turn.t);
+      if(k>=1){spring=null;s.done&&s.done()}
+    }else{
+      const x=turn.t-s.target;s.v+=(-s.k*x-s.c*s.v)*dt;turn.t+=s.v*dt;
+      if(Math.abs(turn.t-s.target)<0.002&&Math.abs(s.v)<0.02){turn.t=s.target;spring=null;applyTurn(turn.t);s.done&&s.done()}
+      else applyTurn(turn.t);
     }
+  }
+  viewSpring();
+  const lmoved=loupeEase();
+  if((spring||viewActive||lmoved)&&raf===null)raf=requestAnimationFrame(tick);
+}
+function kick(){if(raf===null){last=performance.now();raf=requestAnimationFrame(tick)}}
+
+const TILT_X=4.5, TILT_Y=7, ZOOM_MIN=0.9, ZOOM_MAX=1.5;
+const view={rx:0,ry:0,z:1,trx:0,try_:0,tz:1};
+let viewActive=false, lastZ=1;
+function applyView(){
+  sb3d.style.setProperty('--rx',view.rx.toFixed(2)+'deg');
+  sb3d.style.setProperty('--ry',view.ry.toFixed(2)+'deg');
+  sb3d.style.setProperty('--zoom',view.z.toFixed(3));
+  if(view.z!==lastZ){lastZ=view.z;if(typeof placeLoupe==='function')placeLoupe()}
+}
+function viewSpring(){
+  const e=0.14;let moved=false;
+  for(const [k,t] of [['rx','trx'],['ry','try_'],['z','tz']]){
+    const d=view[t]-view[k];
+    if(Math.abs(d)>0.0006){view[k]+=d*e;moved=true}else view[k]=view[t];
+  }
+  if(moved)applyView();viewActive=moved;return moved;
+}
+function setView(rx,ry,z){
+  view.trx=Math.max(-TILT_X,Math.min(TILT_X,rx));
+  view.try_=Math.max(-TILT_Y,Math.min(TILT_Y,ry));
+  view.tz=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,z));
+  viewActive=true;kick();if(typeof syncZoom==='function')syncZoom();
+}
+function tiltTo(cx,cy){
+  if(drag)return;const r=book.getBoundingClientRect();if(!r.width)return;
+  const nx=Math.max(-1,Math.min(1,(cx-(r.left+r.width/2))/(r.width*0.62)));
+  const ny=Math.max(-1,Math.min(1,(cy-(r.top+r.height/2))/(r.height*0.9)));
+  setView(-ny*TILT_X,nx*TILT_Y,view.tz);
+}
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tiltTo(e.clientX,e.clientY)},{passive:true});
+addEventListener('pointerout',e=>{if(!e.relatedTarget)setView(0,0,view.tz)});
+addEventListener('blur',()=>setView(0,0,view.tz));
+stage.addEventListener('dblclick',()=>setView(view.trx,view.try_,1));
+
+let drag=null;
+function bookRect(){return book.getBoundingClientRect()}
+function hideHint(){hint.classList.add('gone')}
+stage.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;e.preventDefault();
+  const onBook=e.target.closest('.sb-zone');
+  stage.setPointerCapture(e.pointerId);hideHint();
+  if(!onBook||introOn)return;
+  const r=bookRect(), dir=(e.clientX-r.left)/r.width>0.5?'next':'prev';
+  startTurn(dir,0);
+  drag={dir,x0:e.clientX,w:r.width,moved:0,vel:0,tPrev:performance.now()};
+});
+stage.addEventListener('pointermove',e=>{
+  if(!drag)return;const dx=e.clientX-drag.x0;
+  drag.moved=Math.max(drag.moved,Math.abs(dx));
+  const t=Math.max(0,Math.min(1,(drag.dir==='next'?-dx:dx)/(drag.w*0.62)));
+  const now=performance.now();
+  drag.vel=(t-(turn?turn.t:0))/Math.max(0.001,(now-drag.tPrev)/1000);
+  drag.tPrev=now;if(turn){turn.t=t;applyTurn(t)}
+});
+function endDrag(){
+  if(!drag)return;const d=drag;drag=null;if(!turn)return;
+  if(d.moved<6){commit();return}
+  if(turn.t>0.42||d.vel>1.1)commit();else cancel();
+}
+stage.addEventListener('dragstart',e=>e.preventDefault());
+stage.addEventListener('selectstart',e=>e.preventDefault());
+stage.addEventListener('pointerup',endDrag);
+stage.addEventListener('pointercancel',endDrag);
+
+function startTurn(dir,t){
+  spring=null;if(turn){idx=turn.to;turn=null}
+  if(typeof shoveLoupe==='function')shoveLoupe(dir);
+  turn={dir,from:idx,to:dir==='next'?(idx+1)%M:(idx-1+M)%M,t:t||0};paint();
+}
+function commit(){
+  if(!turn)return;if(REDUCED){idx=turn.to;turn=null;paint();return}
+  animateTo(1,()=>{idx=turn.to;turn=null;paint()},170,26);kick();
+}
+function cancel(){if(!turn)return;animateTo(0,()=>{turn=null;paint()},150,24);kick()}
+function step(dir){if(introOn)endIntro();if(turn){idx=turn.to;turn=null}startTurn(dir,0);commit()}
+function goTo(i){
+  if(introOn)endIntro();if(i===idx)return;if(turn){idx=turn.to;turn=null}
+  const fwd=(i-idx+M)%M, back=(idx-i+M)%M;
+  if(Math.min(fwd,back)===1){step(fwd===1?'next':'prev');return}
+  idx=i;paint();
+}
+document.getElementById('sbLeft').onclick=()=>step('prev');
+document.getElementById('sbRight').onclick=()=>step('next');
+addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  e.preventDefault();hideHint();step(e.key==='ArrowRight'?'next':'prev');
+});
+document.getElementById('heroDown').onclick=()=>document.getElementById('packaging-film').scrollIntoView({behavior:'smooth',block:'start'});
+
+/* ---- Loupe ---- */
+const loupe=document.getElementById('loupe');
+const zRead=document.getElementById('zRead');
+const loupeBtn=document.getElementById('loupeBtn');
+const zInBtn=document.getElementById('zIn'), zOutBtn=document.getElementById('zOut');
+const zoomWrap=document.getElementById('zoomWrap'), zoomInner=document.getElementById('zoomInner');
+const MAG=2.3;
+let loupeOn=true, lx=null, ly=null, lgrab=null, lTarget=null;
+function loupeSize(){return Math.round(Math.max(165,Math.min(262,book.clientWidth*0.235)))}
+function bookBox(){return {x:0,y:0,w:book.clientWidth,h:book.clientHeight}}
+function restLoupe(){const b=bookBox();lx=b.x+b.w*0.88;ly=b.y+b.h*0.855;placeLoupe()}
+function syncZoomLayer(){
+  zoomInner.textContent='';
+  for(const c of book.children){if(!c.classList.contains('sb-zone'))zoomInner.appendChild(c.cloneNode(true))}
+}
+function placeLoupe(){
+  if(lx===null)return;const B=bookBox(), bw=B.w, bh=B.h;if(!bw)return;
+  const R=loupeSize()/2, bez=R*2*0.058;
+  loupe.style.setProperty('--lr',R*2+'px');
+  loupe.style.transform='translate3d('+(lx-R).toFixed(1)+'px,'+(ly-R).toFixed(1)+'px,0)';
+  if(loupeOn)loupe.classList.add('on');
+  const z=view.z, cx=bw/2, cy=bh/2;
+  const x0=cx+(bw*.051-cx)*z, x1=cx+(bw*.949-cx)*z;
+  const y0=cy+(bh*.218-cy)*z, y1=cy+(bh*.782-cy)*z;
+  const nx=Math.max(x0,Math.min(lx,x1)), ny=Math.max(y0,Math.min(ly,y1));
+  const inside=(lx>x0&&lx<x1&&ly>y0&&ly<y1)?Math.min(lx-x0,x1-lx,ly-y0,y1-ly):-Math.hypot(lx-nx,ly-ny);
+  const k=Math.max(0,Math.min(1,(inside+R*0.30)/(R*0.55)));
+  zoomWrap.style.opacity=(loupeOn?k:0).toFixed(3);if(k<=0.002)return;
+  const r=(R-bez).toFixed(1);
+  const mask='radial-gradient(circle '+r+'px at '+lx.toFixed(1)+'px '+ly.toFixed(1)+'px,#000 calc(100% - 1px),transparent 100%)';
+  zoomWrap.style.webkitMaskImage=mask;zoomWrap.style.maskImage=mask;
+  const px=cx+(lx-cx)/z, py=cy+(ly-cy)/z, s=MAG*z;
+  zoomInner.style.transform='translate('+(lx-px*s).toFixed(1)+'px,'+(ly-py*s).toFixed(1)+'px) scale('+s.toFixed(4)+')';
+}
+function shoveLoupe(dir){
+  if(!loupeOn||lx===null||lgrab)return;const b=bookBox();
+  const nx=(b.w/2+(lx-b.x-b.w/2)/view.z)/b.w, ny=(b.h/2+(ly-b.y-b.h/2)/view.z)/b.h;
+  if(nx<0.02||nx>0.98||ny<0.17||ny>0.83)return;
+  lTarget={x:b.x+b.w*(dir==='next'?0.12:0.88),y:b.y+b.h*0.855};kick();
+}
+function loupeEase(){
+  if(!lTarget)return false;if(lgrab){lTarget=null;return false}
+  const dx=lTarget.x-lx, dy=lTarget.y-ly;
+  if(Math.abs(dx)<0.5&&Math.abs(dy)<0.5){lx=lTarget.x;ly=lTarget.y;lTarget=null;placeLoupe();return false}
+  lx+=dx*0.17;ly+=dy*0.17;placeLoupe();return true;
+}
+loupe.addEventListener('pointerdown',e=>{
+  if(!loupeOn||e.button!==0)return;e.preventDefault();e.stopPropagation();
+  lTarget=null;lgrab={cx:e.clientX,cy:e.clientY,lx0:lx,ly0:ly};
+  loupe.classList.add('held');loupe.setPointerCapture(e.pointerId);hideHint();
+});
+loupe.addEventListener('pointermove',e=>{
+  if(!lgrab)return;const b=bookBox(), R=loupeSize()/2;
+  lx=Math.max(b.x-R*0.7,Math.min(b.x+b.w+R*0.7,lgrab.lx0+(e.clientX-lgrab.cx)));
+  ly=Math.max(b.y-R*0.7,Math.min(b.y+b.h+R*1.0,lgrab.ly0+(e.clientY-lgrab.cy)));
+  placeLoupe();
+});
+loupe.addEventListener('pointerup',()=>{lgrab=null;loupe.classList.remove('held')});
+loupe.addEventListener('pointercancel',()=>{lgrab=null;loupe.classList.remove('held')});
+loupeBtn.onclick=()=>{loupeOn=!loupeOn;loupeBtn.setAttribute('aria-pressed',String(loupeOn));loupe.classList.toggle('on',loupeOn);if(loupeOn&&lx===null)restLoupe()};
+addEventListener('resize',()=>{lx=null;restLoupe()});
+function syncZoom(){zRead.textContent=Math.round(view.tz*100)+'%';zOutBtn.disabled=view.tz<=ZOOM_MIN+0.001;zInBtn.disabled=view.tz>=ZOOM_MAX-0.001}
+zInBtn.onclick=()=>{setView(view.trx,view.try_,view.tz*1.16);hideHint()};
+zOutBtn.onclick=()=>{setView(view.trx,view.try_,view.tz/1.16);hideHint()};
+
+/* ---- Editorial index ---- */
+const plateList=document.getElementById('plateList');
+PAGES.forEach((p,i)=>{
+  const li=el('li'), b=el('button','plate');
+  b.innerHTML='<span class="n">'+String(i+1).padStart(2,'0')+'</span><span class="t"></span><span class="p"></span>';
+  b.querySelector('.t').textContent=p.title;b.querySelector('.p').textContent=p.place;
+  b.onclick=()=>{goTo(i);document.getElementById('sketchbook').scrollIntoView({behavior:'smooth',block:'center'})};
+  li.appendChild(b);plateList.appendChild(li);
+});
+function marks(){const cur=turn?turn.to:idx;plateList.querySelectorAll('.plate').forEach((b,i)=>b.setAttribute('aria-current',i===cur?'true':'false'))}
+
+/* ---- Intro riffle ---- */
+let riffle=null,riffleAt=0,introOn=false;
+function endIntro(){introOn=false;wrap.classList.remove('intro','b2')}
+function riffleStep(){
+  const s=riffle[riffleAt];wrap.classList.toggle('b2',s.bell>0.55);startTurn('next',0);
+  tweenTo(1,s.dur,()=>{idx=turn.to;turn=null;riffleAt++;if(introOn&&riffleAt<riffle.length){paint();riffleStep()}else{endIntro();paint()}});
+}
+function startIntro(){
+  const coarse=matchMedia('(max-width: 640px), (pointer: coarse)').matches;
+  if(coarse||REDUCED||Q.has('nointro')){idx=LAND;paint();return}
+  const steps=M+LAND;riffle=[];
+  for(let r=0;r<steps;r++){const bell=Math.sin(Math.PI*(r/(steps-1)));riffle.push({bell,dur:0.26-0.19*bell})}
+  riffleAt=0;introOn=true;wrap.classList.add('intro');riffleStep();
+}
+
+(async function boot(){
+  idx=0;paint();applyView();
+  await Promise.all(PAGES.map(p=>{
+    const im=new __threeuiStorageImage();im.src=p.url;
+    return im.decode?im.decode().catch(()=>{}):new Promise(r=>{im.onload=im.onerror=r});
+  }));
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready.catch(()=>{});
+  syncZoom();restLoupe();document.body.dataset.ready='1';
+  setTimeout(startIntro,220);
+})();
+
+/* =========================================================================
+   2. 60FPS CINEMATIC PAPER BAG PACKAGING FILM (4-ACT LOOPING CANVAS)
+   ========================================================================= */
+(function initPackagingFilm(){
+  const canvas=document.getElementById('packagingCanvas');
+  const frame=document.getElementById('filmFrame');
+  const actTagEl=document.getElementById('filmActTag');
+  const actCapEl=document.getElementById('filmActCaption');
+  const progEl=document.getElementById('filmProgress');
+  const toggleBtn=document.getElementById('filmToggleBtn');
+  const toggleIcon=document.getElementById('filmToggleIcon');
+  const toggleLabel=document.getElementById('filmToggleLabel');
+  const replayBtn=document.getElementById('filmReplayBtn');
+  const pills=Array.from(document.querySelectorAll('.chapter-pill'));
+  if(!canvas||!frame)return;
+
+  const ctx=canvas.getContext('2d');
+  const ACT_DUR=4.8; /* seconds per act */
+  const TOTAL_DUR=ACT_DUR*4;
+  const ACTS=[
+    {tag:'Act I — The Paper',       cap:'Heavyweight matte chart paper warmed by gilded light.'},
+    {tag:'Act II — The Fold',       cap:'Precision architectural creases rising into a Medium vessel.'},
+    {tag:'Act III — The Royal Seal',cap:'The circular gold RX crest descends to crown the center.'},
+    {tag:'Act IV — The Experience', cap:'ROHIXIONX — Obsidian Black & Forest Green Medium Editions.'}
+  ];
+
+  let w=960, h=540, dpr=Math.min(window.devicePixelRatio||1,2);
+  let elapsed=0, lastTs=0, playing=false, userPaused=false, inView=false, lastAct=-1;
+
+  /* Floating warm gold dust motes */
+  const motes=Array.from({length:38},()=>({
+    x:Math.random(), y:Math.random(), r:Math.random()*2.1+0.6,
+    vy:-(Math.random()*0.025+0.008), vx:(Math.random()-0.5)*0.012,
+    a:Math.random()*0.55+0.2
+  }));
+
+  function resize(){
+    const rect=frame.getBoundingClientRect();
+    w=Math.max(320,Math.floor(rect.width));
+    h=Math.max(180,Math.floor(rect.height));
+    canvas.width=Math.floor(w*dpr);
+    canvas.height=Math.floor(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  const easeOutCubic=t=>1-Math.pow(1-Math.max(0,Math.min(1,t)),3);
+  const easeInOut=t=>{t=Math.max(0,Math.min(1,t));return t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+
+  /* Draw reusable circular gold RX seal on canvas */
+  function drawRoyalSeal(cx,cy,radius,alpha,shimmerPhase){
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.translate(cx,cy);
+
+    /* Parchment disc */
+    const discGrad=ctx.createRadialGradient(-radius*0.25,-radius*0.25,radius*0.1,0,0,radius);
+    discGrad.addColorStop(0,'#fdfaf2');
+    discGrad.addColorStop(1,'#e6d9be');
+    ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);
+    ctx.fillStyle=discGrad;
+    ctx.shadowColor='rgba(0,0,0,0.42)';ctx.shadowBlur=radius*0.35;ctx.shadowOffsetY=radius*0.12;
+    ctx.fill();
+    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+
+    /* Outer gold rim */
+    const goldGrad=ctx.createLinearGradient(-radius,-radius,radius,radius);
+    goldGrad.addColorStop(0,'#f7de9b');
+    goldGrad.addColorStop(0.45,'#c99e48');
+    goldGrad.addColorStop(1,'#7a5422');
+    ctx.lineWidth=Math.max(1.5,radius*0.07);
+    ctx.strokeStyle=goldGrad;
+    ctx.stroke();
+
+    /* Inner hairline ring */
+    ctx.beginPath();ctx.arc(0,0,radius*0.84,0,Math.PI*2);
+    ctx.lineWidth=Math.max(0.8,radius*0.025);
+    ctx.strokeStyle='rgba(154,106,62,0.45)';
+    ctx.stroke();
+
+    /* Mini crown silhouette */
+    ctx.fillStyle=goldGrad;
+    const cr=radius*0.34;
+    ctx.beginPath();
+    ctx.moveTo(-cr*0.55,-radius*0.32);
+    ctx.lineTo(-cr*0.45,-radius*0.54);
+    ctx.lineTo(-cr*0.18,-radius*0.42);
+    ctx.lineTo(0,-radius*0.64);
+    ctx.lineTo(cr*0.18,-radius*0.42);
+    ctx.lineTo(cr*0.45,-radius*0.54);
+    ctx.lineTo(cr*0.55,-radius*0.32);
+    ctx.closePath();
+    ctx.fill();
+
+    /* Bold Serif RX Monogram */
+    ctx.font=`600 ${Math.round(radius*0.72)}px "Instrument Serif", Georgia, serif`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='#5e3d18';
+    ctx.fillText('RX',0,radius*0.16);
+    ctx.fillStyle=goldGrad;
+    ctx.fillText('RX',-0.5,radius*0.14);
+
+    /* Diagonal shimmer glint */
+    if(shimmerPhase!==undefined){
+      ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.clip();
+      const sx=(shimmerPhase*2.6-1.3)*radius*2;
+      const sg=ctx.createLinearGradient(sx-radius*0.5,-radius,sx+radius*0.5,radius);
+      sg.addColorStop(0,'rgba(255,248,220,0)');
+      sg.addColorStop(0.5,'rgba(255,248,220,0.48)');
+      sg.addColorStop(1,'rgba(255,248,220,0)');
+      ctx.fillStyle=sg;
+      ctx.fillRect(-radius,-radius,radius*2,radius*2);
+    }
+    ctx.restore();
+  }
+
+  /* Draw structured luxury paper bag on canvas */
+  function drawPaperBag(cx,cy,bw,bh,variant,handleProgress,glintX){
+    ctx.save();
+    ctx.translate(cx,cy);
+
+    /* Ground shadow */
+    const sh=ctx.createRadialGradient(0,bh*0.54,bw*0.08,0,bh*0.54,bw*0.72);
+    sh.addColorStop(0,'rgba(0,0,0,0.52)');
+    sh.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=sh;
+    ctx.beginPath();ctx.ellipse(0,bh*0.54,bw*0.72,bh*0.11,0,0,Math.PI*2);ctx.fill();
+
+    /* Twisted handles rising */
+    if(handleProgress>0.01){
+      const hp=easeOutCubic(handleProgress);
+      ctx.save();
+      ctx.beginPath();
+      const hw=bw*0.24, hh=bh*0.24*hp;
+      ctx.moveTo(-hw,-bh*0.48);
+      ctx.bezierCurveTo(-hw,-bh*0.48-hh*1.35,hw,-bh*0.48-hh*1.35,hw,-bh*0.48);
+      ctx.lineWidth=Math.max(3,bw*0.032);
+      ctx.lineCap='round';
+      ctx.strokeStyle=variant==='green'?'#35694e':'#302b25';
+      ctx.stroke();
+      ctx.lineWidth=Math.max(1.2,bw*0.011);
+      ctx.strokeStyle='rgba(247,222,155,0.45)';
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* Bag body */
+    const bg=ctx.createLinearGradient(-bw*0.5,-bh*0.5,bw*0.5,bh*0.5);
+    if(variant==='green'){
+      bg.addColorStop(0,'#2c5942');bg.addColorStop(0.55,'#1d3e2d');bg.addColorStop(1,'#102419');
+    }else{
+      bg.addColorStop(0,'#26221e');bg.addColorStop(0.55,'#141210');bg.addColorStop(1,'#090807');
+    }
+    ctx.fillStyle=bg;
+    ctx.beginPath();
+    ctx.roundRect(-bw*0.5,-bh*0.5,bw,bh,6);
+    ctx.fill();
+
+    /* Subtle side gusset & top fold crease */
+    ctx.fillStyle='rgba(255,255,255,0.05)';
+    ctx.fillRect(-bw*0.5,-bh*0.5,bw*0.12,bh);
+    ctx.fillStyle='rgba(0,0,0,0.22)';
+    ctx.fillRect(bw*0.38,-bh*0.5,bw*0.12,bh);
+    ctx.fillStyle='rgba(255,255,255,0.07)';
+    ctx.fillRect(-bw*0.5,-bh*0.5,bw,bh*0.06);
+
+    /* Subtle gold rim outline */
+    ctx.strokeStyle='rgba(201,158,72,0.26)';
+    ctx.lineWidth=1;
+    ctx.strokeRect(-bw*0.5+0.5,-bh*0.5+0.5,bw-1,bh-1);
+
+    /* Sweeping light glint */
+    if(glintX!==undefined){
+      ctx.save();
+      ctx.beginPath();ctx.roundRect(-bw*0.5,-bh*0.5,bw,bh,6);ctx.clip();
+      const gx=(glintX*2-1)*bw;
+      const gg=ctx.createLinearGradient(gx-bw*0.35,-bh*0.5,gx+bw*0.35,bh*0.5);
+      gg.addColorStop(0,'rgba(247,222,155,0)');
+      gg.addColorStop(0.5,'rgba(247,222,155,0.12)');
+      gg.addColorStop(1,'rgba(247,222,155,0)');
+      ctx.fillStyle=gg;
+      ctx.fillRect(-bw*0.5,-bh*0.5,bw,bh);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function updateUI(actIndex){
+    if(actIndex!==lastAct){
+      lastAct=actIndex;
+      actTagEl.textContent=ACTS[actIndex].tag;
+      actCapEl.textContent=ACTS[actIndex].cap;
+      pills.forEach((p,i)=>p.classList.toggle('is-active',i===actIndex));
+    }
+    progEl.style.width=((elapsed/TOTAL_DUR)*100).toFixed(2)+'%';
+  }
+
+  function renderFrame(dt){
+    /* Warm studio dark-parchment backdrop */
+    const bg=ctx.createRadialGradient(w*0.5,h*0.42,w*0.06,w*0.5,h*0.5,w*0.72);
+    bg.addColorStop(0,'#2b251e');
+    bg.addColorStop(0.58,'#191612');
+    bg.addColorStop(1,'#100e0b');
+    ctx.fillStyle=bg;
+    ctx.fillRect(0,0,w,h);
+
+    /* Subtle editorial inner gold frame */
+    ctx.strokeStyle='rgba(201,158,72,0.18)';
+    ctx.lineWidth=1;
+    ctx.strokeRect(14,14,w-28,h-28);
+
+    const actIdx=Math.min(3,Math.floor(elapsed/ACT_DUR));
+    const localT=(elapsed-actIdx*ACT_DUR)/ACT_DUR;
+    updateUI(actIdx);
+
+    /* Floating gold dust motes */
+    for(const m of motes){
+      if(playing){
+        m.y+=m.vy*dt; m.x+=m.vx*dt;
+        if(m.y<0){m.y=1;m.x=Math.random();}
+        if(m.x<0)m.x=1; if(m.x>1)m.x=0;
+      }
+      ctx.beginPath();
+      ctx.arc(m.x*w,m.y*h,m.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(247,222,155,${m.a})`;
+      ctx.fill();
+    }
+
+    const cx=w*0.5, cy=h*0.48;
+    const bagH=h*0.54, bagW=bagH*0.86;
+
+    /* ---------------- ACT I: THE PAPER ---------------- */
+    if(actIdx===0){
+      const slide=easeOutCubic(Math.min(1,localT*1.6));
+      const sweep=localT;
+      /* Matte black sheet left */
+      ctx.save();
+      ctx.translate(cx-w*0.14*(1-slide*0.25),cy);
+      ctx.rotate(-0.08+slide*0.03);
+      ctx.fillStyle='#141210';
+      ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=28;
+      ctx.fillRect(-w*0.18,-h*0.26,w*0.32,h*0.52);
+      ctx.strokeStyle='rgba(201,158,72,0.28)';ctx.strokeRect(-w*0.18,-h*0.26,w*0.32,h*0.52);
+      ctx.restore();
+
+      /* Forest green sheet right */
+      ctx.save();
+      ctx.translate(cx+w*0.14*(1-slide*0.25),cy+h*0.02);
+      ctx.rotate(0.07-slide*0.03);
+      ctx.fillStyle='#1d3e2d';
+      ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=28;
+      ctx.fillRect(-w*0.14,-h*0.26,w*0.32,h*0.52);
+      ctx.strokeStyle='rgba(201,158,72,0.32)';ctx.strokeRect(-w*0.14,-h*0.26,w*0.32,h*0.52);
+      ctx.restore();
+
+      /* Sweeping warm golden light beam */
+      const lx=w*(sweep*1.4-0.2);
+      const beam=ctx.createLinearGradient(lx-w*0.18,0,lx+w*0.18,h);
+      beam.addColorStop(0,'rgba(247,222,155,0)');
+      beam.addColorStop(0.5,'rgba(247,222,155,0.16)');
+      beam.addColorStop(1,'rgba(247,222,155,0)');
+      ctx.fillStyle=beam;
+      ctx.fillRect(0,0,w,h);
+    }
+
+    /* ---------------- ACT II: THE FOLD ---------------- */
+    else if(actIdx===1){
+      const foldP=easeInOut(Math.min(1,localT*1.35));
+      const handleP=Math.max(0,(localT-0.55)/0.45);
+      const curW=bagW*(1.45-0.45*foldP);
+      const curH=bagH*(0.78+0.22*foldP);
+
+      /* Origami crease lines fading as bag forms */
+      ctx.save();
+      ctx.translate(cx,cy);
+      ctx.strokeStyle=`rgba(247,222,155,${0.32*(1-foldP*0.65)})`;
+      ctx.setLineDash([5,5]);
+      ctx.beginPath();
+      ctx.moveTo(-curW*0.5,-curH*0.5);ctx.lineTo(curW*0.5,curH*0.5);
+      ctx.moveTo(curW*0.5,-curH*0.5);ctx.lineTo(-curW*0.5,curH*0.5);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      drawPaperBag(cx,cy,curW,curH,'black',handleP,localT);
+    }
+
+    /* ---------------- ACT III: THE ROYAL SEAL ---------------- */
+    else if(actIdx===2){
+      drawPaperBag(cx,cy,bagW,bagH,'black',1,0.5);
+
+      const dropP=easeOutCubic(Math.min(1,localT*1.6));
+      const sealY=cy-h*0.24*(1-dropP);
+      const sealScale=1.35-0.35*dropP;
+      const sealR=bagW*0.25*sealScale;
+
+      /* Radial golden light ripple on stamp impact */
+      if(localT>0.55){
+        const rip=(localT-0.55)/0.45;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx,cy,sealR*(1+rip*1.9),0,Math.PI*2);
+        ctx.strokeStyle=`rgba(247,222,155,${0.65*(1-rip)})`;
+        ctx.lineWidth=2.5*(1-rip)+0.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawRoyalSeal(cx,sealY,sealR,Math.min(1,localT*3),localT);
+    }
+
+    /* ---------------- ACT IV: THE EXPERIENCE ---------------- */
+    else{
+      const enter=easeOutCubic(Math.min(1,localT*2));
+      const sway=Math.sin(localT*Math.PI*2)*w*0.008;
+      const bw=bagW*0.86, bh=bagH*0.86;
+      const gap=bw*0.76;
+
+      /* Obsidian Black Bag Left */
+      drawPaperBag(cx-gap-w*0.06*(1-enter)+sway,cy-h*0.03,bw,bh,'black',1,localT);
+      drawRoyalSeal(cx-gap-w*0.06*(1-enter)+sway,cy-h*0.03,bw*0.25,1,localT);
+
+      /* Forest Green Bag Right */
+      drawPaperBag(cx+gap+w*0.06*(1-enter)-sway,cy-h*0.03,bw,bh,'green',1,1-localT);
+      drawRoyalSeal(cx+gap+w*0.06*(1-enter)-sway,cy-h*0.03,bw*0.25,1,localT);
+
+      /* Editorial Brand Title Overlay */
+      ctx.save();
+      ctx.globalAlpha=easeOutCubic(Math.min(1,localT*2.2));
+      ctx.textAlign='center';
+      ctx.fillStyle='#f7de9b';
+      ctx.font=`400 ${Math.round(Math.max(16,w*0.028))}px "Instrument Serif", Georgia, serif`;
+      ctx.fillText('ROHIXIONX',cx,h*0.14);
+      ctx.fillStyle='rgba(246,242,232,0.72)';
+      ctx.font=`400 ${Math.round(Math.max(9,w*0.011))}px "Newsreader", Georgia, serif`;
+      ctx.fillText('DREAM  •  SHOP  •  REPEAT',cx,h*0.19);
+      ctx.restore();
+    }
+  }
+
+  function loop(ts){
+    if(!lastTs)lastTs=ts;
+    const dt=Math.min(0.05,(ts-lastTs)/1000);
+    lastTs=ts;
+    if(playing){
+      elapsed=(elapsed+dt)%TOTAL_DUR;
+    }
+    renderFrame(dt);
+    requestAnimationFrame(loop);
+  }
+
+  function syncPlayBtn(){
+    toggleLabel.textContent=playing?'Pause':'Play';
+    toggleBtn.setAttribute('aria-label',playing?'Pause film':'Play film');
+    toggleIcon.innerHTML=playing
+      ?'<rect x="3" y="2.5" width="3.5" height="11" rx="1"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="1"/>'
+      :'<polygon points="4,2.5 13.5,8 4,13.5"/>';
+  }
+
+  toggleBtn.addEventListener('click',()=>{
+    playing=!playing;
+    userPaused=!playing;
+    syncPlayBtn();
   });
-},{threshold:0.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+  replayBtn.addEventListener('click',()=>{
+    elapsed=0;
+    playing=true;
+    userPaused=false;
+    syncPlayBtn();
+  });
+
+  pills.forEach(pill=>{
+    pill.addEventListener('click',()=>{
+      const act=parseInt(pill.dataset.act,10)||0;
+      elapsed=act*ACT_DUR+0.01;
+      playing=true;
+      userPaused=false;
+      syncPlayBtn();
+    });
+  });
+
+  /* Auto-play smoothly when scrolled into view */
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>{
+      inView=entries[0].isIntersecting;
+      if(inView&&!userPaused){playing=true;}
+      else if(!inView){playing=false;}
+      syncPlayBtn();
+    },{threshold:0.3});
+    io.observe(frame);
+  }else{
+    playing=true;
+    syncPlayBtn();
+  }
+
+  requestAnimationFrame(loop);
+})();
+
+/* =========================================================================
+   3. ROHIXIONX PRIVATE ORDER MODAL & WHATSAPP INTEGRATION
+   ========================================================================= */
+const modal=document.getElementById('orderModal');
+const modalClose=document.getElementById('modalClose');
+const orderForm=document.getElementById('orderForm');
+const bagColourSelect=document.getElementById('bagColour');
+const formError=document.getElementById('formError');
+const WA_NUMBER='916388848005';
+
+function openOrderModal(colour){
+  bagColourSelect.value=colour||'Black';
+  formError.textContent='';
+  modal.classList.add('open');
+  document.getElementById('custName').focus();
+}
+function closeOrderModal(){modal.classList.remove('open')}
+
+document.querySelectorAll('.bag-card').forEach(card=>{
+  card.addEventListener('click',()=>openOrderModal(card.dataset.colour));
+  card.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();openOrderModal(card.dataset.colour)}
+  });
+});
+modalClose.addEventListener('click',closeOrderModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeOrderModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeOrderModal()});
+
+orderForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('custName').value.trim();
+  const mobile=document.getElementById('custMobile').value.trim();
+  const colour=bagColourSelect.value;
+  const size='Medium';
+  const qty=document.getElementById('bagQty').value.trim();
+  const address=document.getElementById('custAddress').value.trim();
+  const notes=document.getElementById('orderNotes').value.trim()||'None';
+
+  if(!name||!mobile||!qty||Number(qty)<1||!address){
+    formError.textContent='Please fill in all required fields marked with *.';
+    return;
+  }
+  if(!/^\d{10,}$/.test(mobile.replace(/\D/g,''))){
+    formError.textContent='Please enter a valid mobile number (at least 10 digits).';
+    return;
+  }
+  formError.textContent='';
+
+  const message=[
+    'Hello ROHIXIONX!',
+    'I want to place a paper bag order.',
+    '',
+    'Customer Name: '+name,
+    'Mobile Number: '+mobile,
+    'Product: Paper Bag',
+    'Colour: '+colour,
+    'Size: '+size,
+    'Quantity: '+qty,
+    'Delivery Address: '+address,
+    'Additional Notes: '+notes,
+    '',
+    'Please confirm my order and total price.',
+    'Thank you!',
+    'ROHIXIONX Customer'
+  ].join('\n');
+
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message),'_blank','noopener');
+  closeOrderModal();
+});
 </script>
 </body>
 </html>
